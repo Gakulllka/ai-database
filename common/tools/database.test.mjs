@@ -70,6 +70,91 @@ function setupFixture(checkout) {
   command('git', ['-c', 'user.name=Database Test', '-c', 'user.email=database-test@example.invalid', 'commit', '-qm', 'Fixture'], checkout);
 }
 
+test('setup validates and records its own checkout under inherited Git routing', () => {
+  const directory = fs.mkdtempSync(path.join(temp, 'database-onboarding-test-'));
+  try {
+    const checkout = path.join(directory, 'source');
+    const caller = path.join(directory, 'hook caller');
+    const linkedCheckout = path.join(directory, 'linked source');
+    const target = name => {
+      const project = path.join(directory, name);
+      fs.mkdirSync(project);
+      return project;
+    };
+    setupFixture(checkout);
+    const revision = command('git', ['rev-parse', 'HEAD'], checkout).trim();
+    write(caller, 'caller.txt', 'Different repository\n');
+    command('git', ['init', '-q'], caller);
+    command('git', ['add', '.'], caller);
+    command('git', ['-c', 'user.name=Database Test', '-c', 'user.email=database-test@example.invalid', 'commit', '-qm', 'Caller'], caller);
+    const callerRevision = command('git', ['rev-parse', 'HEAD'], caller).trim();
+    assert.notEqual(callerRevision, revision);
+    const callerGit = path.join(caller, '.git');
+    const routing = {
+      GIT_DIR: callerGit,
+      GIT_WORK_TREE: caller,
+      GIT_COMMON_DIR: callerGit,
+      GIT_INDEX_FILE: path.join(callerGit, 'index'),
+      GIT_OBJECT_DIRECTORY: path.join(callerGit, 'objects'),
+    };
+    const withGitConfig = (key, value) => {
+      const index = Number(process.env.GIT_CONFIG_COUNT ?? 0);
+      return {
+        GIT_CONFIG_COUNT: String(index + 1),
+        [`GIT_CONFIG_KEY_${index}`]: key,
+        [`GIT_CONFIG_VALUE_${index}`]: value,
+      };
+    };
+    const setup = (source, project, settings = {}) => spawnSync(process.execPath,
+      [path.join(source, 'common/tools/database.mjs'), 'setup', '--project', project], {
+        cwd: caller, env: { ...process.env, ...settings }, encoding: 'utf8', windowsHide: true,
+      });
+    const assertRevision = (source, project, settings) => {
+      const result = setup(source, project, settings);
+      assert.equal(result.status, 0, result.stdout + result.stderr);
+      assert.equal(JSON.parse(result.stdout).revision, revision);
+      const state = JSON.parse(fs.readFileSync(path.join(project, '.database/state.json'), 'utf8'));
+      assert.equal(state.packs.common, revision);
+    };
+    assertRevision(checkout, target('normal target'));
+    assertRevision(checkout, target('routed target'), { ...routing, ...withGitConfig('core.longpaths', 'true') });
+    const mixedCaseCheckout = path.join(directory, 'SoUrCe');
+    if (process.platform === 'win32' && fs.existsSync(mixedCaseCheckout)) {
+      assertRevision(mixedCaseCheckout, target('mixed-case target'), routing);
+    }
+
+    command('git', ['worktree', 'add', '--detach', linkedCheckout, revision], checkout);
+    assert.ok(fs.statSync(path.join(linkedCheckout, '.git')).isFile());
+    assertRevision(linkedCheckout, target('linked target'), routing);
+
+    const skill = 'common/skills/common-example/SKILL.md';
+    fs.appendFileSync(path.join(checkout, skill), '\nUncommitted fixture\n');
+    const dirtyTarget = target('dirty target');
+    const rejected = setup(checkout, dirtyTarget, routing);
+    assert.equal(rejected.status, 1, rejected.stdout + rejected.stderr);
+    assert.match(rejected.stderr, /Setup requires a clean Database checkout/);
+    assert.deepEqual(fs.readdirSync(dirtyTarget), []);
+
+    const foreignTarget = target('foreign worktree target');
+    const foreign = setup(checkout, foreignTarget, withGitConfig('core.worktree', caller));
+    assert.equal(foreign.status, 1, foreign.stdout + foreign.stderr);
+    assert.match(foreign.stderr, /The Database source must be the root of its Git checkout|Setup requires a clean Database checkout/);
+    assert.deepEqual(fs.readdirSync(foreignTarget), []);
+
+    const nestedCheckout = path.join(caller, 'nested source');
+    fs.cpSync(path.join(linkedCheckout, 'common'), path.join(nestedCheckout, 'common'), { recursive: true });
+    command('git', ['add', '.'], caller);
+    command('git', ['-c', 'user.name=Database Test', '-c', 'user.email=database-test@example.invalid', 'commit', '-qm', 'Nested source'], caller);
+    const nestedTarget = target('nested target');
+    const nested = setup(nestedCheckout, nestedTarget);
+    assert.equal(nested.status, 1, nested.stdout + nested.stderr);
+    assert.match(nested.stderr, /The Database source must be the root of its Git checkout/);
+    assert.deepEqual(fs.readdirSync(nestedTarget), []);
+  } finally {
+    removeFixture(directory);
+  }
+});
+
 test('setup preserves project guidance and retains installed packs when the goal changes', () => {
   const directory = fs.mkdtempSync(path.join(temp, 'database-onboarding-test-'));
   try {

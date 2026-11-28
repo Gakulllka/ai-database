@@ -14,6 +14,11 @@ const rootPack = 'common';
 const installAreas = new Set(['skills', 'rules', 'agents', 'codex-agents', 'docs', 'scripts',
   'schemas', 'assets', 'references', 'templates', 'examples', 'hooks', 'licenses',
   'commands', 'config', 'guides', 'mcp-configs', 'tests', 'manifests', 'tools']);
+const gitCheckoutOverrides = new Set([
+  'GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_IMPLICIT_WORK_TREE', 'GIT_INDEX_FILE',
+  'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE', 'GIT_PREFIX',
+  'GIT_GRAFT_FILE', 'GIT_REPLACE_REF_BASE', 'GIT_SHALLOW_FILE',
+]);
 
 function assert(condition, reason) {
   if (!condition) throw new Error(reason);
@@ -263,12 +268,19 @@ function instructions(project, needsOverride) {
 }
 
 function sourceRevision() {
-  const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8', windowsHide: true });
-  const revision = result.stdout?.trim();
-  assert(result.status === 0 && /^[a-f0-9]{40,64}$/.test(revision), 'Use a Git checkout so setup can record its revision');
-  const status = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], {
-    cwd: source, encoding: 'utf8', windowsHide: true,
-  });
+  // A Git hook can inherit another checkout's paths. Keep normal Git trust and configuration.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !gitCheckoutOverrides.has(key.toUpperCase())));
+  const options = { cwd: source, env, encoding: 'utf8', windowsHide: true };
+  const result = spawnSync('git', ['rev-parse', '--show-toplevel', '--verify', 'HEAD'], options);
+  const output = result.stdout?.trimEnd() ?? '';
+  const separator = output.lastIndexOf('\n');
+  const worktree = output.slice(0, separator).replace(/\r$/, '');
+  const revision = output.slice(separator + 1);
+  assert(result.status === 0 && separator > 0 && /^[a-f0-9]{40,64}$/.test(revision),
+    'Use a Git checkout so setup can record its revision');
+  assert(fs.realpathSync.native(worktree) === fs.realpathSync.native(source),
+    'The Database source must be the root of its Git checkout');
+  const status = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], options);
   assert(status.status === 0 && !status.stdout.trim(), 'Setup requires a clean Database checkout');
   return revision;
 }

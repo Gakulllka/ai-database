@@ -49,6 +49,7 @@ native-роль.
 | Пакет | Роли |
 | --- | --- |
 | common | explorer, docs-researcher, architect, planner, reviewer, database-curator |
+| design | game-balance-reviewer |
 | development | implementation-worker, language-reviewer, e2e-runner, security-reviewer, test-reviewer, build-error-resolver |
 | 1c | 1c-reviewer, 1c-build-resolver |
 | godot | godot-reviewer, godot-build-resolver |
@@ -94,6 +95,10 @@ read-only sandbox. Проверяй фактические разрешения 
    возвращает ожидаемый/наблюдаемый результат и доказательства. Оркестратор отдаёт
    исправление владельцу кода и повторяет затронутые проверки. E2E не чинит продукт
    самостоятельно и не ослабляет утверждения ради успешного прогона.
+
+Game-balance-reviewer проверяет расчёты и игровые выводы. Передай ему правила,
+модель, результат и границы проверки. Для качества кода движка используй профиль
+движка, для наблюдений за игроками — game-playtest.
 
 ## Подключение и проверка
 

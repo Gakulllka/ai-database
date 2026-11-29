@@ -9,6 +9,7 @@ Copy the parts needed for this session. Fill the placeholders with the actual ga
 - Count as independent success — observable event, clock start, and cutoff. For a simple choice, start with a 10-second observation window when the options are usable. Record the outcome in that window and the final choice separately.
 - Intervene when — a preselected point or an explicit request that ends the unassisted attempt. Record all help and any deviation.
 - If comparing versions — assign and record the exposure order. Use first exposures for a first-time discovery comparison.
+- If checking transfer from a tutorial — record which tutorial the player saw, the new scene, ordinary cues that stay visible, the first unassisted action, and the outcome. Keep tutorial completion separate.
 - End with — one or two neutral follow-ups such as “What did you expect would happen?” or “What made you try that?”
 
 ## Words to say to the player

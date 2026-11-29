@@ -11,6 +11,7 @@ Read the rows relevant to the player's loop. In a hybrid, track the point where 
 | Builds an economy or manages resources (sim, strategy, crafting, trading) | A ledger for stocks, creation, removal, resource conversion and transfers. Separate fixed-price shops from player markets. | Test scarce inputs, optimized routes, optional expenses, each progression milestone and repeated conversions. For markets inspect item prices, supply and trade volume as well as currency balances. |
 | Draws cards, rolls rewards or faces procedural runs (deckbuilder, roguelike, loot) | Probability for the actual draw model and state rules. Track distribution, repeated misses, costs and hard limits such as guaranteed rewards. | Compare short and long horizons, low and high rolls, and intended strategy differences. Distinguish draws with replacement, finite decks and guarantees. |
 | Solves problems or navigates fixed challenges (puzzle, platformer) | Attempts, completion and failure points by challenge and skill. Record gates, checkpoints and ease of recovery. | Verify solved, unsolved and near-boundary cases. Inspect player sessions to learn whether failures come from understanding, execution or both. |
+| Encounters generated levels or quests (procedural generation) | Track the proposed and delivered distributions by type, attempts without output, and use of fallback content. Measure a property players encounter, such as the number of distinct maps or shortest route lengths. | Compare types with equal and unequal pass rates. Check the final fallback and constructive generation for repeats, weighting toward outputs that have more ways to generate them, and missing route lengths. |
 
 ## Measurement choices
 
@@ -18,6 +19,7 @@ Read the rows relevant to the player's loop. In a hybrid, track the point where 
 - For resource conservation, count creation and removal separately from transfers. Record the order of spending, earning and checks so an average positive income cannot hide an early stall.
 - For a rate, retain numerator and denominator. Combine groups by pooling their counts, or state the weights used. Report slices even when an overall metric is useful. Controlled reruns isolate a change in the model. Causal claims about live behavior require a suitable study design.
 - For random runs, record the rules, seeds, number of runs, and time or attempt horizon. Keep unreached goals in the denominator. Quantiles require enough observations and an explicit convention for outcomes beyond the horizon.
+- For a deadline or queue cutoff, report the fraction of all starts that reach the goal in time as well as wait or completion times for comparable outcomes. Recheck groups that have few eligible matches and record what happens to cancellations, retries, and arrivals exactly at the cutoff.
 - Confirm how rules feel with targeted playtests. Simulation establishes what follows from its inputs and player policies. Live measurements can test whether those inputs describe the game.
 
 ## Primary source starting points

@@ -15,7 +15,7 @@ The installer uses `CODEX_HOME` or the default user configuration directory. Pas
 | Before a shell command | Reminds Codex to check the target and scope of potentially destructive Git operations. |
 | Before applying a patch | Flags added lines that resemble credentials or private keys. |
 | After applying a patch | Flags apparent conflict markers or debug statements added by the patch. |
-| After a shell command | Flags a failed exit or a test summary that reports failures. |
+| After a shell command | Flags a failed verification exit, including a direct Python run of `experiments/<id>/experiment.py`, or a supported test summary that reports failures. |
 
 On Windows the standalone commands use the default PowerShell shell. The checks give advisory messages for supported native tool events. The verification hook uses a reported exit code or a recognized test summary (Node, pytest, Rust or Go). For direct Godot script commands it also flags an explicit script diagnostic even if a bounded run exits with code zero. Godot 4.7.2 reproduced this when a SceneTree script raised a runtime error under [--quit-after](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html). Codex approvals and project permissions still apply. The [compaction recovery definition](codex-compaction-recovery.json) is included by the standalone installer.
 

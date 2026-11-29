@@ -61,6 +61,7 @@
     "parallelism": "Independent lanes within host limits; isolate write ownership",
     "roleRoots": [
       "common/codex-agents",
+      "design/codex-agents",
       "development/codex-agents",
       "1c/codex-agents",
       "godot/codex-agents"

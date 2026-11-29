@@ -131,6 +131,24 @@ function metadataFromText(text, requireHeader = false) {
   return result;
 }
 
+function metadataFromRoleHeader(text, truncated, expectedName) {
+  // Pack roles declare name and description first, as single-line basic strings.
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+  if (truncated) lines.pop();
+  const result = { title: '' };
+  for (const line of lines) {
+    if (/^[ \t]*(?:#.*)?$/.test(line)) continue;
+    const pair = line.match(/^[ \t]*(name|description)[ \t]*=[ \t]*("(?:[^"\\\x00-\x1f]|\\(?:["\\btnfr]|u[0-9a-fA-F]{4}))*")[ \t]*(?:#.*)?$/);
+    if (!pair) break;
+    const [, key, value] = pair;
+    if (Object.hasOwn(result, key)) throw new Error('Duplicate role metadata');
+    result[key] = JSON.parse(value);
+  }
+  if (result.name !== expectedName || !result.description?.trim()) throw new Error('Missing or unsupported role metadata');
+  result.description = result.description.slice(0, 2000);
+  return result;
+}
+
 function inventoryError(state, code, file) {
   state.errors.push({ code, path: path.relative(state.root, file).split(path.sep).join('/') });
 }
@@ -140,8 +158,11 @@ function addInventoryFile(state, kind, file, fallbackName) {
   state.scannedFiles++;
   try {
     const { text, truncated } = readHead(file);
-    const metadata = metadataFromText(text, kind === 'skills');
-    state[kind].push({ kind, path: path.relative(state.root, file).split(path.sep).join('/'),
+    const nativeRole = kind === 'codex-agents';
+    const metadata = nativeRole ? metadataFromRoleHeader(text, truncated, fallbackName)
+      : metadataFromText(text, kind === 'skills');
+    const inventoryKind = nativeRole ? 'agents' : kind;
+    state[inventoryKind].push({ kind: inventoryKind, path: path.relative(state.root, file).split(path.sep).join('/'),
       name: metadata.name || fallbackName, description: metadata.description,
       title: metadata.title, boundedTextSample: truncated });
   } catch (error) { inventoryError(state, error.code || 'INVALID_METADATA', file); }
@@ -168,6 +189,12 @@ function collectKind(state, kind, pack = '') {
   if (kind === 'skills') {
     for (const { entry, file } of directoryEntries(state, base)) {
       if (entry.isDirectory() && !entry.name.startsWith('.')) addInventoryFile(state, kind, path.join(file, 'SKILL.md'), entry.name);
+    }
+    return;
+  }
+  if (kind === 'codex-agents') {
+    for (const { entry, file } of directoryEntries(state, base)) {
+      if (entry.isFile() && entry.name.endsWith('.toml')) addInventoryFile(state, kind, file, path.basename(file, '.toml'));
     }
     return;
   }
@@ -206,7 +233,9 @@ function collectInventory(root, config) {
     }
   }
   for (const pack of packages) {
-    for (const kind of ['skills', 'rules', 'agents']) {
+    const kinds = ['skills', 'rules', 'agents'];
+    if (pack) kinds.push('codex-agents');
+    for (const kind of kinds) {
       try { collectKind(state, kind, pack); }
       catch (error) { inventoryError(state, error.code || 'INVENTORY_READ_FAILED', path.join(state.root, pack, kind)); }
     }

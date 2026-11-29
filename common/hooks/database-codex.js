@@ -8,6 +8,10 @@ const forcedPush = /^push\b[^\r\n]*(?:--force(?:\b|=)|\s-f(?:\s|$))/i;
 const destructiveGit = /^(?:reset\s+--hard\b|clean\s+-[dfx]*f[dfx]*\b|branch\s+-D\b)/;
 const verification = /\b(?:npm|pnpm|yarn|bun)\s+(?:(?:run|exec)\s+)?(?:test|lint|typecheck|build|check)\b|\b(?:pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test|git\s+diff\s+--check)\b/;
 const directTest = /^\s*(?:&\s+)?(?:(?:npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?\s+(?:run\s+)?test|pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test)\b/i;
+const directExecutable = /^\s*(?:&\s+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^ \t\r\n]+))[ \t]+([^\r\n]*)/;
+const godotExecutable = /^godot(?:4|_v[\w.-]+)?(?:[-_]console)?(?:\.exe)?$/i;
+const godotScriptFlag = /(?:^|[ \t])(?:--script|-s|--check-only)(?=[ \t]|$)/;
+const godotScriptError = /^(?:SCRIPT ERROR:[ \t]+\S|ERROR:[ \t]+Failed to load script[ \t]+["']?[^"\r\n']+\.gd["']?[ \t])/m;
 const secret = /(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{45,}|(?:sk-(?:proj-)?|sk-ant-api\d{2}-)[A-Za-z0-9_-]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
 
 function context(event, message) {
@@ -37,6 +41,21 @@ function outputExitCode(result) {
   if (typeof result !== 'string') return null;
   const chunk = /^Chunk ID:[^\r\n]*\r?\nWall time:[^\r\n]*\r?\nProcess exited with code (\d+)\b/.exec(result);
   return chunk ? Number(chunk[1]) : null;
+}
+
+function isGodotScriptCommand(command) {
+  const direct = directExecutable.exec(command);
+  if (!direct) return false;
+  const [, doubleQuoted, singleQuoted, bare, args] = direct;
+  const file = (doubleQuoted ?? singleQuoted ?? bare).split(/[\\/]/).at(-1);
+  const godotArgs = args.split(/(?:^|[ \t])(?:--(?:[ \t]|$)|&&|\|\||[|;])/)[0];
+  return godotExecutable.test(file) && godotScriptFlag.test(godotArgs);
+}
+
+function hasGodotScriptError(result) {
+  if (typeof result === 'string') return godotScriptError.test(result);
+  return ['output', 'stdout', 'stderr'].some(key =>
+    typeof result?.[key] === 'string' && godotScriptError.test(result[key]));
 }
 
 const failedTestSummaries = [
@@ -79,9 +98,13 @@ function evaluate(action, payload) {
     }
   }
 
-  if (action === 'check-result' && payload.hook_event_name === 'PostToolUse' && payload.tool_name === 'Bash' &&
-      verification.test(command)) {
+  if (action === 'check-result' && payload.hook_event_name === 'PostToolUse' && payload.tool_name === 'Bash') {
     const result = payload.tool_response;
+    const godotScript = isGodotScriptCommand(command);
+    if (godotScript && hasGodotScriptError(result)) {
+      return context('PostToolUse', 'Godot reported a script error. A bounded run can exit with code 0 after this error. Check the failing line, the expected completion marker and the new artifacts before reporting success.');
+    }
+    if (!godotScript && !verification.test(command)) return null;
     const exitCode = outputExitCode(result);
     if (exitCode !== null && exitCode !== 0) {
       return context('PostToolUse', 'A verification command exited unsuccessfully. Check its result and distinguish a change regression from an environment failure before reporting delivery.');

@@ -22,6 +22,10 @@ the project's engine, genre, language, renderer and target choices.
 4. Select required tests and target acceptance with
    [godot-testing](../skills/godot-testing/SKILL.md). Headless/import results alone
    do not prove rendering, audio, input devices or exported-platform behavior.
+5. For a measured animation issue, use the [2D animation checks](../skills/godot-animation-audio/references/2d-animation-checks.md)
+   when applicable. Check the control, frame or time units and what was actually measured.
+   Look for an exit without a completion marker, stale captures, or a comparison
+   that changed movement and draw order together.
 
 Return actionable findings with severity, file/line, trigger, impact and a minimal
 correction. Distinguish observed defects from assumptions and untested targets.

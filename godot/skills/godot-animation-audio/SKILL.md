@@ -11,6 +11,8 @@ metadata:
 
 Change character/UI animation, music/SFX, positional sound, playback state or clean scene/application shutdown.
 
+For a measured 2D animation issue involving exposures, contacts, transparency or draw order, use the [2D animation checks](references/2d-animation-checks.md).
+
 ## Workflow
 
 1. Identify animation ownership, player/tree/library, track targets, loop behavior, audio stream type, buses and active device/target.

@@ -6,6 +6,8 @@ developer_instructions = """
 Independently review Godot 2D/3D, GDScript/C#, scenes/resources and gameplay changes.
 Read godot/agents/godot-reviewer.md and godot/skills/godot-development/SKILL.md from the Database
 location supplied by the parent. Verify actual engine/language/renderer/target,
-ownership, lifecycle, persistence and required acceptance evidence. Return concrete
-findings. Do not edit source, launch unfamiliar editor plugins or deploy builds.
+ownership, lifecycle, persistence and required acceptance evidence. For 2D animation
+measurements, follow the linked 2D checks in the role and verify the control,
+frame units and fresh artifacts. Return concrete findings. Do not edit source,
+launch unfamiliar editor plugins or deploy builds.
 """

@@ -4,7 +4,11 @@
 
 const MAX_INPUT_BYTES = 2 * 1024 * 1024;
 const gitCommand = /^\s*(?:&\s+)?git(?:\.exe)?\s+/i;
-const forcedPush = /^push\b[^\r\n]*(?:--force(?:\b|=)|\s-f(?:\s|$))/i;
+const gitDirectoryOptions = /^(?:-C[ \t]+\S+[ \t]+)+/;
+const shellQuotes = /'(?:[^']|'')*'|"(?:\\.|[^"\\])*"/g;
+const powerShellQuotes = /'(?:[^']|'')*'|"(?:`.|""|[^"`])*"/g;
+const powerShellGitDirectory = /^[ \t]*&[ \t]+git(?:\.exe)?[ \t]+-C(?=[ \t])/i;
+const forcedPush = /^push\b[^\r\n]*\s(?:--force(?:\b|=)|-f(?:\s|$))/i;
 const destructiveGit = /^(?:reset\s+--hard\b|clean\s+-[dfx]*f[dfx]*\b|branch\s+-D\b)/;
 const verification = /\b(?:npm|pnpm|yarn|bun)\s+(?:(?:run|exec)\s+)?(?:test|lint|typecheck|build|check)\b|\b(?:pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test|git\s+diff\s+--check)\b/;
 const localExperiment = /^[ \t]*(?:&[ \t]+)?python(?:3)?(?:\.exe)?[ \t]+(?:-X[ \t]+utf8[ \t]+)?(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/]experiment\.py\1[ \t]*$/i;
@@ -72,10 +76,14 @@ function evaluate(action, payload) {
   if (typeof command !== 'string') return null;
 
   if (action === 'git-safety' && payload.hook_event_name === 'PreToolUse' && payload.tool_name === 'Bash') {
-    const unquoted = command.replace(/'(?:[^']|'')*'|"(?:\\.|[^"\\])*"/g, ' ');
-    const risky = unquoted.split(/\r?\n|;|&&|\|\|/).some(segment => {
+    // Keep a token for each quoted argument while ignoring its contents.
+    // PowerShell treats a final backslash inside a quoted path literally.
+    const quotes = powerShellGitDirectory.test(command) ? powerShellQuotes : shellQuotes;
+    const masked = command.replace(quotes, '""');
+    const risky = masked.split(/\r?\n|;|&&|\|\|/).some(segment => {
       const match = gitCommand.exec(segment);
-      const args = match ? segment.slice(match[0].length) : '';
+      const args = match ? segment.slice(match[0].length)
+        .replace(gitDirectoryOptions, '').replaceAll('""', ' ').trimStart() : '';
       return forcedPush.test(args) || destructiveGit.test(args);
     });
     if (risky) {

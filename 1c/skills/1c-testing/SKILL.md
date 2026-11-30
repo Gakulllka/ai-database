@@ -39,6 +39,14 @@ Use an isolated test infobase for scenarios that create, write, post or delete
 business objects. Source editing permission does not authorize database writes or
 schema updates. Reuse the user's existing authorization and target boundaries.
 
+After a response is lost and the operation may already have written, first
+re-read the recipient's records or register movements by the full operation key
+(for example, recorder, period and dimensions). If the read is unavailable, the
+outcome is unknown: do not retry blindly. For an authorized retry with a
+supported idempotency contract, use the same key and check actual writes or
+movements before and after it. The same
+receipt and register values can hide a second write of the same data.
+
 For a smoke-only task, perform the permitted technical steps and identify the
 functional cases that remain untested. Opening a form alone is never a calculation
 test. Without 1C access, report platform/runtime checks as not performed.

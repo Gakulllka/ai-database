@@ -14,6 +14,16 @@ For Codex, make the pass condition explicit in the project workflow. Choose the 
 
 Ensure a normal fixture passes and a deliberately missing deliverable fails for the expected reason. Record failed, blocked and unobserved checks separately. If a mechanical Stop hook is explicitly requested, verify the installed Codex hook contract with an isolated harmless fixture first. The Claude Code hook below has a separate integration and protocol.
 
+For a project Stop hook that checks replay after a lost response, enroll only an
+explicitly agreed write scenario. Match the receipt to the current test and tested
+revision, require a successful exit, and compare independently measured effect
+counts before and after replay (for example, one write stays one). A matching
+receipt or unchanged final value alone cannot prove there was no duplicate.
+Do not let the hook launch the write test or infer business correctness from the
+result file. If evidence is missing, request it once for that unresolved issue,
+then allow an honest incomplete report. With no enrollment, an open-only smoke
+check must not be blocked or turned into a write test.
+
 ## Claude Code and prior integrations
 
 A **Stop hook** that checks three things before Claude can finish a session, using only **deterministic checks** — file modification timestamps, disk usage, and regex patterns on the transcript text. No AI inference.

@@ -414,7 +414,7 @@
       "id": "ai-regression-testing",
       "pack": "development",
       "topic": "quality",
-      "description": "Regression testing strategies for AI-assisted development. Sandbox-mode API testing without database dependencies, automated bug-check workflows, and patterns to catch AI blind spots where the same model writes and reviews code. Use when adding regression coverage to AI-assisted code, or when the same model both wrote and reviewed a change."
+      "description": "Design risk-based regression tests from code, including without a specification. Use when selecting a minimal test set, checking retries and stored effects, or testing AI-assisted changes and sandbox API paths."
     },
     {
       "id": "android-clean-architecture",

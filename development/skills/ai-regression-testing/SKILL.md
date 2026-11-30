@@ -1,6 +1,6 @@
 ---
 name: ai-regression-testing
-description: Regression testing strategies for AI-assisted development. Sandbox-mode API testing without database dependencies, automated bug-check workflows, and patterns to catch AI blind spots where the same model writes and reviews code. Use when adding regression coverage to AI-assisted code, or when the same model both wrote and reviewed a change.
+description: Design risk-based regression tests from code, including without a specification. Use when selecting a minimal test set, checking retries and stored effects, or testing AI-assisted changes and sandbox API paths.
 metadata:
   origin: Database
 ---
@@ -10,6 +10,8 @@ metadata:
 Testing patterns specifically designed for AI-assisted development, where the same model writes code and reviews it — creating systematic blind spots that only automated tests can catch.
 
 ## When to Activate
+
+- For a minimal test set from code without a specification, or effects across a component boundary, start with [risk-based test design](references/risk-based-testing.md).
 
 - AI agent (Claude Code, Cursor, Codex) has modified API routes or backend logic
 - A bug was found and fixed — need to prevent re-introduction
@@ -123,7 +125,7 @@ export async function parseResponse(response: Response) {
 
 ### Writing Regression Tests
 
-The key principle: **write tests for bugs that were found, not for code that works**.
+The key principle: **verify an observable effect that would expose the failure**. For retries, lost responses or an untested high-impact behavior, use [risk-based test design](references/risk-based-testing.md) to pick and validate the smallest meaningful scenarios.
 
 ```typescript
 // __tests__/api/user/profile.test.ts
@@ -373,14 +375,14 @@ Don't aim for 100% coverage. Instead:
 Bug found in /api/user/profile     → Write test for profile API
 Bug found in /api/user/messages    → Write test for messages API
 Bug found in /api/user/favorites   → Write test for favorites API
-No bug in /api/user/notifications  → Don't write test (yet)
+No known bug, but high-impact behavior → Test a concrete failure mode
 ```
 
 **Why this works with AI development:**
 
 1. AI tends to make the **same category of mistake** repeatedly
 2. Bugs cluster in complex areas (auth, multi-path logic, state management)
-3. Once tested, that exact regression **cannot happen again**
+3. A regression test guards the reproduced failure under the tested conditions, not every variant.
 4. Test count grows organically with bug fixes — no wasted effort
 
 ## Quick Reference
@@ -403,7 +405,7 @@ No bug in /api/user/notifications  → Don't write test (yet)
 - Name tests after the bug they prevent (e.g., "BUG-R1 regression")
 
 **DON'T:**
-- Write tests for code that has never had a bug
+- Use lack of a bug report as a reason to skip a known critical risk
 - Trust AI self-review as a substitute for automated tests
 - Skip sandbox path testing because "it's just mock data"
 - Write integration tests when unit tests suffice

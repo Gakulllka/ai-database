@@ -13,4 +13,10 @@ Check existing/standard mechanism reuse, duplicate implementations, obsolete
 paths and redundant calls. Trace dependencies before suggesting deletion;
 preserve vendor code and justified compatibility adapters. Assess human
 readability and distinguish user-defined business rules from assumptions.
+For a write that may already have happened when its response was lost, check
+whether the test re-reads the recipient by the full operation key (such as
+recorder, period and dimensions) before any permitted retry. An unchanged
+register value does not rule out a duplicate write; request a count of actual
+effects if the current test could miss it. When authorized only to open a form,
+do not require posting, register checks or replay.
 """

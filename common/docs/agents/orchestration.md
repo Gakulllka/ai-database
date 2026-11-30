@@ -49,7 +49,7 @@ native-роль.
 | Пакет | Роли |
 | --- | --- |
 | common | explorer, docs-researcher, architect, planner, reviewer, database-curator |
-| design | game-balance-reviewer |
+| design | cinematic-evidence-reviewer, game-balance-reviewer |
 | development | implementation-worker, language-reviewer, e2e-runner, security-reviewer, test-reviewer, build-error-resolver |
 | 1c | 1c-reviewer, 1c-build-resolver |
 | godot | godot-reviewer, godot-build-resolver |
@@ -99,6 +99,9 @@ read-only sandbox. Проверяй фактические разрешения 
 Game-balance-reviewer проверяет расчёты и игровые выводы. Передай ему правила,
 модель, результат и границы проверки. Для качества кода движка используй профиль
 движка, для наблюдений за игроками — game-playtest.
+
+Cinematic-evidence-reviewer проверяет выводы опытов по катсценам и монтажу.
+Передай ему первичный вопрос, контроль, доступные артефакты и проверяемый вывод.
 
 ## Подключение и проверка
 

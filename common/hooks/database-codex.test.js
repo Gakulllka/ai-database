@@ -63,6 +63,33 @@ function runGitSafety(command, overrides = {}) {
   return result.stdout ? JSON.parse(result.stdout) : null;
 }
 
+test('reports failed direct research runs and preserves successful runs', () => {
+  for (const command of [
+    'python -B experiments/sound-check/experiment.py --verify',
+    'python -X utf8 experiments/example/experiment.py',
+    "& python.exe -X utf8 -B '.\\experiments\\input-check\\run.py'",
+    "python -B experiments/input-check/run.py --engine 'C:/Tools With Spaces/Godot_console.exe' --verify",
+    'python -B experiments/input-check/run.py --engine C:/Tools/Godot_console.exe',
+    'node experiments/insert-check/experiment.mjs --verify',
+  ]) {
+    assert.match(check(command, { exit_code: 1 }), /exited unsuccessfully/, command);
+    assert.equal(check(command, { exit_code: 0 }), null, command);
+    assert.equal(check(command, 'Traceback without a reported exit code'), null, command);
+  }
+});
+
+test('ignores unrelated or compound shell commands that mention research files', () => {
+  for (const command of [
+    'echo "python -B experiments/example/experiment.py --verify"',
+    'python -B scripts/run.py',
+    'python -B experiments/example/run.py --verify && echo done',
+    "python -B experiments/input-check/run.py --engine 'C:/Tools/Godot_console.exe' && echo done",
+    'node experiments/example/build.mjs',
+  ]) {
+    assert.equal(check(command, { exit_code: 1 }), null, command);
+  }
+});
+
 for (const command of [
   'git reset --hard HEAD',
   'git reset"" --hard HEAD',

@@ -911,6 +911,12 @@
       "description": "Use when asked to balance a game, compare mechanics or builds, tune difficulty, progression, combat or economy, or build an interactive balance model. Infer the genre and player loop from the game, research relevant evidence, and deliver testable comparisons."
     },
     {
+      "id": "game-dialogue-research",
+      "pack": "design",
+      "topic": "game-design",
+      "description": "Design and verify stateful NPC dialogue. Use when knowledge, character intent, relationships, speaker substitution, localization, or dialogue timing affect what a character can say or do."
+    },
+    {
       "id": "game-playtest",
       "pack": "design",
       "topic": "game-design",

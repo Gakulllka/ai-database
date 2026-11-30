@@ -12,8 +12,15 @@ const forcedPush = /^push\b[^\r\n]*\s(?:--force(?:\b|=)|-f(?:\s|$))/i;
 const destructiveGit = /^(?:reset\s+--hard\b|clean\s+-[dfx]*f[dfx]*\b|branch\s+-D\b)/;
 const verification = /\b(?:npm|pnpm|yarn|bun)\s+(?:(?:run|exec)\s+)?(?:test|lint|typecheck|build|check)\b|\b(?:pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test|git\s+diff\s+--check)\b/;
 const experimentReplay = /^[ \t]*(?:&[ \t]+)?(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/]reproduce\.ps1\1(?:[ \t]+-Verify)?[ \t]*$/i;
-const pythonExperiment = /^[ \t]*(?:&[ \t]+)?python(?:3)?(?:\.exe)?[ \t]+(?:(?:-B|-X[ \t]+utf8)[ \t]+)*(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/](?:experiment|run)\.py\1(?:[ \t]+--engine[ \t]+(?:"[^"\r\n]+\.exe"|'[^'\r\n]+\.exe'|[^ \t\r\n"';&|<>]+\.exe))?(?:[ \t]+--verify)?[ \t]*$/i;
-const nodeExperiment = /^[ \t]*(?:&[ \t]+)?node(?:\.exe)?[ \t]+(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/]experiment\.mjs\1(?:[ \t]+--verify)?[ \t]*$/i;
+const experimentPath = String.raw`(?<scriptQuote>["']?)(?:\.[\\/])?experiments[\\/](?<cycle>[a-z0-9-]+)[\\/]`;
+const experimentOutput = String.raw`(?:[ \t]*>[ \t]*(?<outputQuote>["']?)(?:\.[\\/])?experiments[\\/]\k<cycle>[\\/]results\.(?:json|md)\k<outputQuote>)?[ \t]*$`;
+const pythonExperiment = new RegExp(
+  String.raw`^[ \t]*(?:&[ \t]+)?(?<pythonQuote>["']?)python(?:3)?(?:\.exe)?\k<pythonQuote>[ \t]+(?:(?:-B|-X[ \t]+utf8)[ \t]+)*`
+  + experimentPath + String.raw`(?:experiment|run)\.py\k<scriptQuote>(?:[ \t]+--engine[ \t]+(?:"[^"\r\n]+\.exe"|'[^'\r\n]+\.exe'|[^ \t\r\n"';&|<>]+\.exe))?(?:[ \t]+(?:--verify|--write-catalog))?`
+  + experimentOutput, 'i');
+const nodeExperiment = new RegExp(
+  String.raw`^[ \t]*(?:&[ \t]+)?(?<nodeQuote>["']?)node(?:\.exe)?\k<nodeQuote>[ \t]+` + experimentPath
+  + String.raw`(?:experiment\.mjs|run\.cjs)\k<scriptQuote>(?:[ \t]+(?:--verify|--verify-sources))?` + experimentOutput, 'i');
 const directTest = /^\s*(?:&\s+)?(?:(?:npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?\s+(?:run\s+)?test|pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test)\b/i;
 const directExecutable = /^\s*(?:&\s+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^ \t\r\n]+))[ \t]+([^\r\n]*)/;
 const godotExecutable = /^godot(?:4|_v[\w.-]+)?(?:[-_]console)?(?:\.exe)?$/i;

@@ -71,6 +71,10 @@ test('reports failed direct research runs and preserves successful runs', () => 
     "python -B experiments/input-check/run.py --engine 'C:/Tools With Spaces/Godot_console.exe' --verify",
     'python -B experiments/input-check/run.py --engine C:/Tools/Godot_console.exe',
     'node experiments/insert-check/experiment.mjs --verify',
+    'node experiments/cycle-ink/run.cjs > experiments/cycle-ink/results.json',
+    'node.exe ".\\experiments\\cycle-wml\\experiment.mjs" --verify-sources',
+    'python -B -X utf8 experiments/cycle-locale/experiment.py --write-catalog > experiments/cycle-locale/results.json',
+    "& 'python.exe' -X utf8 -B 'experiments/cycle-locale/experiment.py'",
   ]) {
     assert.match(check(command, { exit_code: 1 }), /exited unsuccessfully/, command);
     assert.equal(check(command, { exit_code: 0 }), null, command);
@@ -85,6 +89,11 @@ test('ignores unrelated or compound shell commands that mention research files',
     'python -B experiments/example/run.py --verify && echo done',
     "python -B experiments/input-check/run.py --engine 'C:/Tools/Godot_console.exe' && echo done",
     'node experiments/example/build.mjs',
+    'node experiments/cycle-ink/run.cjs | Write-Output',
+    'node experiments/cycle-ink/run.cjs > experiments/other-cycle/results.json',
+    'node experiments/cycle-ink/run.cjs && false',
+    'node experiments/cycle-ink/run.cjs\nfalse',
+    'node experiments/cycle-ink/experiment.py',
   ]) {
     assert.equal(check(command, { exit_code: 1 }), null, command);
   }

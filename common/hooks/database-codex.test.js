@@ -36,6 +36,18 @@ test('preserves generic verification failures and ignores unrelated Godot output
   assert.equal(check(command, diagnostic, { tool_name: 'apply_patch' }), null);
 });
 
+test('reports failed direct research reproduction and verification', () => {
+  const run = './experiments/0042-example/reproduce.ps1';
+  const verify = "& '.\\experiments\\0042-example\\reproduce.ps1' -Verify";
+  assert.match(check(run, { exit_code: 17 }), /exited unsuccessfully/);
+  assert.match(check(verify, 'Chunk ID: sample\nWall time: 0.3 seconds\nProcess exited with code 1'), /exited unsuccessfully/);
+  assert.equal(check(verify, { exit_code: 0 }), null);
+  assert.equal(check(run, { session_id: 123 }), null);
+  assert.equal(check('Write-Output ' + run, { exit_code: 1 }), null);
+  assert.equal(check(run + ' | Out-Null', { exit_code: 1 }), null);
+  assert.equal(check('./other/0042-example/reproduce.ps1', { exit_code: 1 }), null);
+});
+
 function runGitSafety(command, overrides = {}) {
   const result = spawnSync(process.execPath, [require.resolve('./database-codex'), 'git-safety'], {
     input: JSON.stringify({

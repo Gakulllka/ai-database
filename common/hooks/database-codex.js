@@ -12,6 +12,7 @@ const forcedPush = /^push\b[^\r\n]*\s(?:--force(?:\b|=)|-f(?:\s|$))/i;
 const destructiveGit = /^(?:reset\s+--hard\b|clean\s+-[dfx]*f[dfx]*\b|branch\s+-D\b)/;
 const verification = /\b(?:npm|pnpm|yarn|bun)\s+(?:(?:run|exec)\s+)?(?:test|lint|typecheck|build|check)\b|\b(?:pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test|git\s+diff\s+--check)\b/;
 const localExperiment = /^[ \t]*(?:&[ \t]+)?python(?:3)?(?:\.exe)?[ \t]+(?:-X[ \t]+utf8[ \t]+)?(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/]experiment\.py\1[ \t]*$/i;
+const experimentReplay = /^[ \t]*(?:&[ \t]+)?(["']?)(?:\.[\\/])?experiments[\\/][a-z0-9-]+[\\/]reproduce\.ps1\1(?:[ \t]+-Verify)?[ \t]*$/i;
 const directTest = /^\s*(?:&\s+)?(?:(?:npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?\s+(?:run\s+)?test|pytest|cargo\s+test|go\s+test|dotnet\s+test|node\s+--test)\b/i;
 const directExecutable = /^\s*(?:&\s+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^ \t\r\n]+))[ \t]+([^\r\n]*)/;
 const godotExecutable = /^godot(?:4|_v[\w.-]+)?(?:[-_]console)?(?:\.exe)?$/i;
@@ -113,7 +114,7 @@ function evaluate(action, payload) {
     if (godotScript && hasGodotScriptError(result)) {
       return context('PostToolUse', 'Godot reported a script error. A bounded run can exit with code 0 after this error. Check the failing line, the expected completion marker and the new artifacts before reporting success.');
     }
-    if (!godotScript && !verification.test(command) && !localExperiment.test(command)) return null;
+    if (!godotScript && !verification.test(command) && !localExperiment.test(command) && !experimentReplay.test(command)) return null;
     const exitCode = outputExitCode(result);
     if (exitCode !== null && exitCode !== 0) {
       return context('PostToolUse', 'A verification command exited unsuccessfully. Check its result and distinguish a change regression from an environment failure before reporting delivery.');

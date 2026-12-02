@@ -309,6 +309,12 @@
       "description": "Use bundled local helpers for 1C metadata, forms, schemas and external files. Use when a 1C workflow needs deterministic inspection, generation or validation."
     },
     {
+      "id": "1c-report-reconciliation",
+      "pack": "1c",
+      "topic": "reporting",
+      "description": "Сверка двух отчётов 1С или их выгрузок по документам и показателям. Применяй, когда нужно найти пропущенные строки, сравнить суммы и объяснить разницу итогов, например между отчётом по марже и монитором зарплаты."
+    },
+    {
       "id": "1c-testing",
       "pack": "1c",
       "topic": "testing",

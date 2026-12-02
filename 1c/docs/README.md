@@ -1,12 +1,12 @@
 # Поддержка 1С в Database
 
-Обновлено: 2026-11-21. Основа организации — Database; предметные материалы адаптированы
+Обновлено: 2026-12-02. Основа организации — Database; предметные материалы адаптированы
 из пользовательского `Codex_1C_Workspace_v3.zip`.
 
 ## Начало работы
 
-В новом проекте попроси агента прочитать `README.md в корне Database` и создать
-проектный `AGENTS.md`. Для проекта 1С он дополнительно читает
+Подключи пакет по [инструкции в корне Database](../../README.md#подключить-проект)
+или командам ниже. Для проекта 1С агент дополнительно читает
 [1c-development](../skills/1c-development/SKILL.md),
 [правила 1С](../rules/1c/) и выбирает тематический навык по задаче.
 Пример: [1c-project-AGENTS.md](../templates/AGENTS.md).
@@ -30,6 +30,7 @@
 | [1c-extensions](../skills/1c-extensions/SKILL.md) | Заимствование объектов, перехватчики, совместимость расширений |
 | [1c-managed-forms](../skills/1c-managed-forms/SKILL.md) | Формы, привязки, команды, обработчики и макеты поведения |
 | [1c-data-composition](../skills/1c-data-composition/SKILL.md) | СКД, запросы, параметры, ресурсы и варианты отчётов |
+| [1c-report-reconciliation](../skills/1c-report-reconciliation/SKILL.md) | Сверка итогов отчётов по документам, разбор отклонений и подтверждение причин |
 | [1c-mxl-templates](../skills/1c-mxl-templates/SKILL.md) | Табличные документы, области и печатные макеты |
 | [1c-external-files](../skills/1c-external-files/SKILL.md) | EPF/ERF, сборка/выгрузка и регистрация в БСП |
 | [1c-xdto](../skills/1c-xdto/SKILL.md) | XDTO, XML/XSD и контракты обмена |
@@ -42,13 +43,19 @@
 | [ui-demo](../skills/ui-demo/SKILL.md) | Запись демонстрации интерфейса веб-приложения |
 | [planfix-tracker](../skills/planfix-tracker/SKILL.md) | Чтение задач, фиксация хода работы и учёт времени в Planfix по поручению пользователя |
 
-Для установки пакета в Codex сначала проверь план командой
-`node common/tools/database.mjs --target codex --modules 1c-development --dry-run`.
-Чтобы выбрать один навык, укажи его через `--with skill:<id>`, например `--with skill:ui-demo`.
+Для подключения выполни из корня копии Database с папками `common` и `1c`
+одной ревизии. Укажи абсолютный путь к проекту:
 
-Новые роли: [1c-reviewer](../agents/1c-reviewer.md) и
-[1c-build-resolver](../agents/1c-build-resolver.md). Для Codex также определены
-одноимённые роли в `.codex/agents/` и проектной `.codex/config.toml`.
+```text
+node common/tools/database.mjs setup --project "<абсолютный путь к проекту>" --pack 1c
+node common/tools/database.mjs check --project "<абсолютный путь к проекту>"
+```
+
+Пакет устанавливается целиком вместе с зависимостью `common`; навык выбирай по задаче.
+`setup` размещает роли [1c-reviewer](../codex-agents/1c-reviewer.toml) и
+[1c-build-resolver](../codex-agents/1c-build-resolver.toml) в проектной `.codex/agents/`
+как standalone-файлы TOML. Пользовательские инструкции и настройки сохраняются;
+обнаруженные конфликты проверь по результату `check`.
 Общие planner/architect/test workflows Database используются повторно.
 
 ## Когда использовать 1С вместе с Planfix
@@ -71,8 +78,11 @@
 Расположение операций сохранено соседним, чтобы внутренние вызовы валидаторов
 продолжали разрешаться.
 
-После изменения канонических `skills/1c-*` обнови копии Codex командой
-Для проверки состава пакета используй `node common/tools/database.mjs verify` из корня Database.
+Для проверки каталога целиком выполни `node common/tools/database.mjs verify`
+из корня полной копии Database со всеми пакетами.
+После обновления копии Database обнови подключённый проект повторным
+`setup` и выполни `check` по командам выше.
+
 ## Что перенесено и что осталось проектным
 
 Архив содержит 421 запись и 89 исходных навыков. 81 техническая операция сохранена

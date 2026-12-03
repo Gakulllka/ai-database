@@ -1,15 +1,22 @@
-# Пакет «Визуал»
+# Подборка «Визуал»
 
-Пакет объединяет 15 навыков из снимка `visual-project-skills-2026-11-18.zip`.
-В рабочей копии Database они доступны в `skills/` и в проекциях Codex
-`.agents/skills/`. Для выборочной установки сначала проверь план:
+Ниже перечислены 15 навыков из снимка `visual-project-skills-2026-11-18.zip`.
+Они входят в [пакет `design`](../../pack.json), в котором сейчас 27 навыков.
 
-```powershell
-node common/tools/database.mjs --target codex --modules visual-project-skills --dry-run
+## Подключение
+
+Выполни команды из корня чистой копии Database с папками `common` и `design`
+одной ревизии. Укажи абсолютный путь к проекту.
+
+```text
+node common/tools/database.mjs setup --project "<абсолютный путь к проекту>" --pack design
+node common/tools/database.mjs check --project "<абсолютный путь к проекту>"
 ```
 
-Убери `--dry-run`, чтобы выполнить выбранную установку. К существующему профилю
-пакет можно добавить через `--with capability:visual-project-skills`.
+`setup` подключает весь `design` вместе с `common` и сохраняет ранее подключённые
+пакеты. В исходной копии навыки находятся в `design/skills/`. В проекте Codex
+открывает их через `.agents/skills/`. Полные инструкции находятся в
+`.database/library/design/skills/`.
 
 ## Навыки
 
@@ -33,12 +40,12 @@ node common/tools/database.mjs --target codex --modules visual-project-skills --
 Смена текстур сохраняет экспериментальный статус.
 
 Рабочая история и полные галереи хранятся в исходном архиве проекта.
-В пакет входят рабочие инструкции, собственные изображения с указанными ролями,
-отобранные примеры, шаблоны и растровый анализатор. Пути к изображениям в
-манифестах отсчитываются от корня Database или корня обычной установки.
-Для компактных сборок, Copilot и Antigravity справочные материалы доступны
-в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills).
-Полный набор ресурсов занимает около 256 МиБ.
+В подборку входят рабочие инструкции, собственные изображения с указанными
+ролями, отобранные примеры, шаблоны и
+[растровый анализатор](../../skills/game-art-production/scripts/inspect_asset.py).
+Пути в манифестах с началом `design/assets/` отсчитывай от корня копии Database.
+В подключённом проекте используй `.database/library/` как корень для этих путей.
+[Ресурсы в Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills).
 
 Фотографии из исходного набора поз, пользовательский скриншот и материалы
 реконструкций со сторонними изображениями доступны в исходном архиве.

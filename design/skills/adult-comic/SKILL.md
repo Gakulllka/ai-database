@@ -8,7 +8,7 @@ metadata:
 
 # Взрослый комикс — 2D и актёрская подача
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/adult-comic).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/adult-comic).
 
 Создавай ощущение прожитой истории через отношения персонажей, паузу и действие.
 Стиль — рисованная 2D-иллюстрация для взрослой аудитории; слово «взрослый»

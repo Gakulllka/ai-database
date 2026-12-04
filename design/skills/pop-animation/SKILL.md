@@ -8,7 +8,7 @@ metadata:
 
 # Поп-анимация — мода, цвет и мимика
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/pop-animation).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/pop-animation).
 
 Пользователь принял направление после сценического постера и повседневного кафе,
 затем поручил 30 и ещё 50 практических прогонов. Эта версия опирается

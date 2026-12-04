@@ -7,7 +7,7 @@ metadata:
 
 # Ботаническая механика
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/botanical-mechanics).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/botanical-mechanics).
 
 Принятое художественное направление проекта. Основание — положительная оценка
 пользователя после серии десяти примеров и поручение довести 0.2 до 1.0.

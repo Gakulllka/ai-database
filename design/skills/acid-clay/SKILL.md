@@ -8,7 +8,7 @@ metadata:
 
 # Кислотный пластилин
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/acid-clay).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/acid-clay).
 
 Принятый пользователем визуальный стиль после предметных проб, полной сцены
 и серии из 30 изображений. Его основа — осязаемая податливая масса в невозможном

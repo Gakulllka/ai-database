@@ -9,7 +9,7 @@ metadata:
 
 # Инди-гротеск — простая форма и характер
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/indie-grotesque).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/indie-grotesque).
 
 Рабочий стиль проекта. Пользователь назвал стиль немой сцены в мастерской
 «очень крутым» и поручил 50 практических прогонов для развития понимания.

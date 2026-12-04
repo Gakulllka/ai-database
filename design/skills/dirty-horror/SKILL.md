@@ -8,7 +8,7 @@ metadata:
 
 # Грязный хоррор
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/dirty-horror).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/dirty-horror).
 
 Применяй этот художественный язык, когда выбран «Грязный хоррор» или явно
 продолжается соответствующая работа. Это отдельный стиль проекта, не оформление

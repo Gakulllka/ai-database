@@ -7,7 +7,7 @@ metadata:
 
 # Бумажный театр снов
 
-В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/assets/visual-project-skills/paper-dream-theatre).
+В компактной установке дополнительные материалы доступны в [каталоге Database](https://github.com/Gakulllka/ai-database/tree/database/design/assets/visual-project-skills/paper-dream-theatre).
 
 Принятый стиль проекта, версия 1.0.0. Основа — выбранный пользователем station-v2 и практика на 30 сценах; после серии пользователь поручил довести навык до 1.0. Перед производством прочитай [художественную основу и роли якорей](references/style-bible.md), затем просмотри основной V2 и подходящий пример переноса. Для новой сцены со сложной конструкцией или повторяющимися мотивами используй [уроки серии](../../assets/visual-project-skills/paper-dream-theatre/references/practice-30.md). Не запускай повторное согласование уже выбранной рисовки для обычного заказа в этом стиле.
 

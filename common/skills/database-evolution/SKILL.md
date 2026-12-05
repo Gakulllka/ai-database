@@ -51,3 +51,15 @@ Use `common` for genuinely project-independent instructions, current native Code
 - Publish verified reusable work when the user has authorized this scope. Use the existing project and repository permissions. Report what was published, deferred, or already covered.
 
 Capture useful learning as a verified conditional rule or reusable skill. Share a sanitized example in the library when appropriate. Other PCs receive it through their normal Database check and package update.
+
+## Verify the version used by each target project
+
+When a published skill update is meant for a named project, follow its skill
+entry point to the file it actually reads. In ResearchLab, read `SKILLS-INDEX.json`,
+record `revision`, and resolve the skill's indexed `path` relative to `root`.
+Compare that file with the published change. If the project uses a later
+revision, verify that it still contains the intended change.
+
+Report which projects read the updated instructions, which still use an older
+snapshot, and which you could not verify. Include the effective path and
+revision where available so the next run's inputs can be checked.

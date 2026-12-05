@@ -411,6 +411,12 @@
       "description": "Develop AI-generated documents, diagrams and other editable artifacts across generation, validation, storage, reopening and export. Use when a prompt or artifact format change affects these consumers."
     },
     {
+      "id": "ai-content-quality",
+      "pack": "common",
+      "topic": "evaluation",
+      "description": "Проверять ИИ-текст, изображения и дизайн на нейрослоп перед показом. Находить шаблонный голос, пустые детали, слабую визуальную иерархию и дефекты, мешающие задаче; сохранять уместный стиль."
+    },
+    {
       "id": "ai-first-engineering",
       "pack": "common",
       "topic": "agent-workflows",

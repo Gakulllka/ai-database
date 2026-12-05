@@ -48,7 +48,7 @@ native-роль.
 
 | Пакет | Роли |
 | --- | --- |
-| common | explorer, docs-researcher, architect, planner, reviewer, database-curator |
+| common | explorer, docs-researcher, architect, planner, reviewer, database-curator, ai-content-quality-reviewer |
 | design | cinematic-evidence-reviewer, game-balance-reviewer, game-dialogue-reviewer |
 | development | implementation-worker, language-reviewer, e2e-runner, security-reviewer, test-reviewer, build-error-resolver |
 | 1c | 1c-reviewer, 1c-build-resolver |

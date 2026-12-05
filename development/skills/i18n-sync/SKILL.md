@@ -124,9 +124,10 @@ See the commit-pinned [CLI](https://github.com/berkayyalcin7/locakit/blob/3af4bd
 
 ## Hook Integration
 
-For a separately requested reminder, follow the repository's
-[hook documentation](../../../common/hooks/README.md). This skill does not install or
-modify hooks automatically.
+For a separately requested Codex reminder, use
+[Codex Hook Rules](../../../common/skills/hookify-rules/SKILL.md)
+to choose between a project instruction and a native hook. Translation work alone
+does not install or modify hooks.
 
 ## Out of Scope
 

@@ -23,7 +23,7 @@ The workflow is slice-first: no whole-repo onboarding is required before it is u
 ## When Not to Use
 
 - Greenfield work with no existing code — use `planner` and `tdd-workflow` directly
-- Onboarding to spec-driven development without the redesign loop — the `spec-miner` agent does that on its own
+- Spec-only onboarding — use the behavioral reconstruction step in Phase 2 and stop after the spec
 - A launch go/no-go decision — use the project's release-readiness review.
 - Security-only sweeps — use the project's security review process.
 - Team process retrospectives (sprint ceremonies) — this audits a codebase, not people
@@ -39,9 +39,11 @@ All artifacts are written inside the audited project, under `docs/retro/<slice>/
 | `reconstructed-spec.md` | 2 | What the code actually does today (Requirements + Invariants). |
 | `target-design.md` | 4 | Target shape for the slice and the fix sequence. |
 
-Backfilled decisions go to `docs/adr/` per the `architecture-decision-records` skill. If the project uses OpenSpec, `reconstructed-spec.md` may instead be `openspec/specs/<capability>/spec.md` produced by `spec-miner`.
+Backfilled decisions go to `docs/adr/` per the `architecture-decision-records` skill. If the project uses OpenSpec, `reconstructed-spec.md` may instead be `openspec/specs/<capability>/spec.md`.
 
 ## How It Works
+
+Use the roles available in the project and host. If a role is unavailable or delegation is restricted, do the scoped analysis directly and record any missing specialist coverage or independent review.
 
 ### Phase 0 — Pick the Entry Point
 
@@ -64,12 +66,10 @@ Record the perimeter at the top of `gap-register.md` before anything else: paths
 Establish what exists now, with evidence. Do not fix anything yet.
 
 1. Recon the slice: manifest and framework fingerprint, entry points, test layout, CI checks (borrow the recon steps from `codebase-onboarding`, scoped to the perimeter).
-2. Run the reviewers that match the stack, in parallel where possible. Every finding must carry a `file:line` pointer:
-   - The language reviewer for the stack (`typescript-reviewer`, `python-reviewer`, `go-reviewer`, ...)
-   - `security-reviewer`
-   - `silent-failure-hunter` for swallowed errors
-   - `type-design-analyzer` where invariants are encoded in types
-   - `performance-optimizer` only if the slice is on a hot path
+2. Request review of the scoped paths at the current revision, in parallel where possible. Every finding must carry a `file:line` pointer:
+   - Use `language-reviewer` for the project's stack. Prefer the project's domain reviewer for domain-specific behavior when available.
+   - Use `security-reviewer` for affected inputs, access controls, or sensitive data.
+   - Include swallowed errors and type-encoded invariants in the relevant review. Include performance only for a hot path and distinguish measured results from suspected costs.
 3. Snapshot the current state: test count and coverage, lint/CI status, `TODO`/`FIXME`/`HACK` inventory inside the perimeter.
 
 Write everything to `baseline-audit.md`. Findings that get fixed during this phase corrupt the baseline — hold them for the register.
@@ -78,14 +78,14 @@ Write everything to `baseline-audit.md`. Findings that get fixed during this pha
 
 Work backwards from the present state to the decisions that produced it.
 
-1. Mine the behavioral spec: run `spec-miner` against the slice. Its Requirements (WHEN → THEN) and Invariants become `reconstructed-spec.md` — the baseline truth for Phase 5 tests.
+1. Reconstruct Requirements (WHEN → THEN) and Invariants from the slice's entry points, callers, and tests. Use the project's spec-mining tool if available, or draft directly. Cite file and line evidence, mark unresolved behavior, and save `reconstructed-spec.md` (or the OpenSpec path above) for Phase 5 tests.
 2. Git archaeology on the perimeter:
    - `git log --oneline -- <slice>` for directory history; use `--follow` only with a single file path — age, authors, cadence
    - Largest and most reverted commits — where the design changed under pressure
    - Churn hotspots — files changed far more often than neighbors
    - Dead ends — branches or scaffolding that never shipped
 3. Decision inventory: list the significant decisions frozen into the code (stack and framework choices, data model, boundaries, error strategy, state management). Check each against `docs/adr/`, README, and comments. Every decision with no written record is itself a pre-existing thinking gap — record it in Phase 3, do not silently backfill it here.
-4. Where behavior is opaque, use `code-explorer` to trace execution paths before guessing at intent.
+4. Where behavior is opaque, use `explorer` to trace execution paths before guessing at intent.
 
 ### Phase 3 — Gap Analysis (Four Axes)
 
@@ -115,7 +115,7 @@ Register format (the table is the skill's durable output):
 
 Turn the register into a sequenced plan. Follow the project's existing task and approval authority. Keep the register as audit evidence linked to that system; do not create competing canonical task state. Confirm scope and obtain project-required approval before a rewrite, technology replacement, migration, or other material change.
 
-1. Run `architect` or `code-architect` over the `P0` and `P1` rows to produce `target-design.md`: target shape for the slice, the fix sequence, and an explicit "what does not change" list to protect working behavior.
+1. Use `architect` to outline the target shape for the `P0` and `P1` rows and `planner` to sequence the fixes. Record both in `target-design.md`, including the working behavior to preserve.
 2. Backfill retro-ADRs for every undocumented decision from Phase 2. Mark them as reconstructed (`status: proposed (reconstructed)`, date of the retro, note the original decision predates the record). Separate observed history from inferred intent, and have the project owner confirm a decision before marking it accepted. Never present a backfilled ADR as if it were written at decision time.
 3. Triage every register row into one of: `fix-forward` (repair in place), `rewrite` (replace the slice), `leave-documented` (wont-fix). A `wont-fix` must record its reason in the register — a wont-fix with a reason closes the thinking gap; a silent one reopens it.
 4. Sequence the backlog: `P0` first, then interleave quick wins with larger repairs to keep momentum.
@@ -126,12 +126,12 @@ Work the register through the standard Database pipeline, one row per session as
 
 ```text
 planner (scope the row)
-  → tdd-guide (failing test first — for a legacy gap the first test
+  → tdd-workflow skill (failing test first — for a legacy gap the first test
     usually encodes the missing invariant from reconstructed-spec.md)
   → implement
-  → code-reviewer
+  → reviewer
   → security-reviewer (if the row touches input, auth, or data)
-  → doc-updater + ADR (if the decision changed)
+  → update affected docs and record any changed decision with an ADR
   → conventional commit
   → mark the register row done
 ```

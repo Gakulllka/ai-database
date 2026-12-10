@@ -41,6 +41,13 @@ continues to apply; this workflow adds no blanket approval checkpoint.
 | New or audited web visual system | [design-system](../design-system/SKILL.md) | Coherent tokens/components and inspectable examples |
 | Existing design across products | [ecosystem-design-consistency](../../../design/skills/ecosystem-design-consistency/SKILL.md) | Preserve the accepted canon and intentional platform variants |
 
+If a linked specialist file is unavailable, follow
+[database-onboarding](../database-onboarding/SKILL.md) to locate the specialist
+and its resources in one verified Database revision. Add the pack when setup
+is already authorized. If the source is unavailable, continue with the shared
+brief and applicable Functional UX guidance, and report which specialist
+checks remain unverified.
+
 For native visual systems, preserve the project's theme/control conventions and
 use its platform owner for artifacts and validation. Shared semantic roles can
 inform them, but CSS extraction, competitor-site research and HTML previews are

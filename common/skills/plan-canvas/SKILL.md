@@ -61,13 +61,19 @@ feedback arrives and the harness hands you the JSON, which keeps the loop alive
 across turns instead of dying with the foreground call. A foreground `await`
 works too, but only until the harness time-limits it.
 
-Two backstops exist, and neither is an excuse to skip the above:
+If listening is interrupted, recover explicitly:
 
-- `node <Database>/common/scripts/plan-canvas.js pending` lists feedback queued with no listener. Check it
-  whenever you are unsure whether you missed something.
-- The `stop:plan-canvas-pending` hook blocks your turn from ending while canvas
-  feedback is undelivered, and hands you the messages. If you are reading
-  feedback from that hook, you stopped listening too early.
+- Resume `await` for the artifact already under review, using the same path
+  and `DATABASE_PLAN_CANVAS_STATE_DIR` when one is set. Do this even if
+  `node <Database>/common/scripts/plan-canvas.js pending` reports `clear`: it
+  lists only open sessions with queued feedback, without consuming it. An
+  ended session can still return a final feedback batch; honor `sessionEnded`
+  or the ended status and stop without reopening.
+- Use `pending` to find other open artifacts with queued feedback.
+- Database's standard Codex hooks do not include `stop:plan-canvas-pending`.
+  Keep a supported `await` task active during review; do not assume queued
+  feedback will wake the agent. Read the actual verdict before treating the
+  plan as approved.
 
 `await` prints JSON when the human acts:
 

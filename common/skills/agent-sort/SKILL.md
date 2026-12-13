@@ -1,215 +1,61 @@
 ---
 name: agent-sort
-description: Build an evidence-backed Database install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. Use when Database should be trimmed to what a project actually needs instead of loading the full bundle.
+description: Build a repository-specific Database pack plan from code and workflow evidence. Use to prioritize recurring work as DAILY, retain other resources as LIBRARY, and choose which whole packs to add or keep.
 license: MIT
 ---
 
 # Agent Sort
 
-Use this skill when a repo needs a project-specific Database surface instead of the default full install.
+Use this skill when a repo needs an evidence-backed choice of Database packs or a review of whether its current packs match its work.
 
-The goal is not to guess what "feels useful." The goal is to classify Database components with evidence from the actual codebase.
+## Gather evidence
 
-## When to Use
+1. Establish the project's current goal, stack, recurring work, and existing integrations. Start with manifests, imports, lockfiles, build and test commands, CI, and project instructions. Cite the file and the task it supports for each recurring need.
+2. Read the Database catalog and candidate packs' `pack.json` files from one revision. Use `skills`, `mounts`, and `dependsOn` to see which skills, native roles, and resources each pack supplies. In an existing project, read `.database/state.json` to identify recorded packs and revisions. Use the actual project routes and files to check availability or local overrides.
+3. Inventory the relevant candidates by pack and component. For an extensive review, split independent evidence passes when delegation is authorized and available. For example, inspect the stack and test workflow in one pass and candidate packs and existing project integrations in another. Merge the evidence, or run the same passes sequentially.
 
-- A project only needs a subset of Database and full installs are too noisy
-- The repo stack is clear, but nobody wants to hand-curate skills one by one
-- A team wants a repeatable install decision backed by grep evidence instead of opinion
-- You need to separate always-loaded daily workflow surfaces from searchable library/reference surfaces
-- A repo has drifted into the wrong language, rule, or hook set and needs cleanup
+## Classify by use
 
-## Non-Negotiable Rules
+- **DAILY** covers a demonstrated recurring project task. Cite both the project evidence and the matching component.
+- **LIBRARY** covers occasional reference, lower priority items in a selected pack, and potentially useful components from unselected packs. Record whether the item is installed or available in the pinned Database source.
 
-- Use the current repository as the source of truth, not generic preferences
-- Every DAILY decision must cite concrete repo evidence
-- LIBRARY does not mean "delete"; it means "keep accessible without loading by default"
-- Do not install hooks, rules, or scripts that the current repo cannot use
-- Prefer Database-native surfaces; do not introduce a second install system
-
-## Outputs
-
-Produce these artifacts in order:
-
-1. DAILY inventory
-2. LIBRARY inventory
-3. install plan
-4. verification report
-5. optional `skill-library` router if the project wants one
-
-## Classification Model
-
-Use two buckets only:
-
-- `DAILY`
-  - should load every session for this repo
-  - strongly matched to the repo's language, framework, workflow, or operator surface
-- `LIBRARY`
-  - useful to retain, but not worth loading by default
-  - should remain reachable through search, router skill, or selective manual use
-
-## Evidence Sources
-
-Use repo-local evidence before making any classification:
-
-- file extensions
-- package managers and lockfiles
-- framework configs
-- CI and hook configs
-- build/test scripts
-- imports and dependency manifests
-- repo docs that explicitly describe the stack
-
-Useful commands include:
-
-```bash
-rg --files
-rg -n "typescript|react|next|supabase|django|spring|flutter|swift"
-cat package.json
-cat pyproject.toml
-cat Cargo.toml
-cat pubspec.yaml
-cat go.mod
-```
-
-## Parallel Review Passes
-
-If parallel subagents are available, split the review into these passes:
-
-1. Agents
-   - classify `agents/*`
-2. Skills
-   - classify `skills/*`
-3. Commands
-   - classify `commands/*`
-4. Rules
-   - classify `rules/*`
-5. Hooks and scripts
-   - classify hook surfaces, MCP health checks, helper scripts, and OS compatibility
-6. Extras
-   - classify contexts, examples, MCP configs, templates, and guidance docs
-
-If subagents are not available, run the same passes sequentially.
-
-## Core Workflow
-
-### 1. Read the repo
-
-Establish the real stack before classifying anything:
-
-- languages in use
-- frameworks in use
-- primary package manager
-- test stack
-- lint/format stack
-- deployment/runtime surface
-- operator integrations already present
-
-### 2. Build the evidence table
-
-For every candidate surface, record:
-
-- component path
-- component type
-- proposed bucket
-- repo evidence
-- short justification
-
-Use this format:
+Use a compact evidence table. For example, a Godot project with routine headless smoke testing could produce these rows.
 
 ```text
-development/skills/frontend-patterns | skill | DAILY | 84 .tsx files, next.config.ts present | core frontend stack
-development/skills/python-patterns   | skill | LIBRARY | no .py files, no pyproject.toml       | not active in this repo
-rules/typescript/*       | rules | DAILY | package.json + tsconfig.json            | active TS repo
-rules/python/*           | rules | LIBRARY | zero Python source files             | keep accessible only
+Component                         | Priority | Project evidence and use
+godot/skills/godot-testing        | DAILY    | project.godot identifies the stack and README.md requires a headless smoke test for gameplay changes
+godot/skills/godot-networking     | LIBRARY  | Current single-player scope leaves networking as a future reference
 ```
 
-### 3. Decide DAILY vs LIBRARY
+These priorities guide when to consult a component. Codex skill routes make skills available for discovery. Consult the relevant instructions when the task calls for them.
 
-Promote to `DAILY` when:
+## Recommend packs
 
-- the repo clearly uses the matching stack
-- the component is general enough to help every session
-- the repo already depends on the corresponding runtime or workflow
+Keep existing packs and propose the smallest set of additional packs that covers the demonstrated need. Account for `common` and dependencies, and list the additional pack resources that come with the selection. Setup installs each selected pack as a whole, so both Godot skills above come with `godot`. Packs outside the expanded selection retain their recorded revisions. For a one-off reference, use the relevant instructions from the pinned source when that suffices.
 
-Demote to `LIBRARY` when:
+For each recommendation, list the packs to add or keep and the evidence behind that choice. If the current packs already cover the goal, recommend no pack change. Preserve project guidance, local skills and roles, and model settings.
 
-- the component is off-stack
-- the repo might need it later, but not every day
-- it adds context overhead without immediate relevance
+For an authorized connection, addition, or repair, hand the project path, pinned revision, intended pack IDs, and any local overrides to `database-onboarding`. For a request to plan only, return the recommendation and the verification still needed. Use `skill-stocktake` to audit overlap or skill quality, and `strategic-compact` for broader context trimming.
 
-### 4. Build the install plan
+## Verify and report
 
-Translate the classification into action:
+For a verified installation, use the onboarding check and inspect the files relevant to the demonstrated task. Skill bodies live under `.database/library/<pack>/skills/`. Project routes live under `.agents/skills/` and native roles under `.codex/agents/`. Follow the effective skill route. If a local route was kept, report the local instructions the project uses. Confirm the prior packs and their recorded revisions. Report verification gaps for recommendations or checks that have not run.
 
-- DAILY skills -> install or keep in `.claude/skills/`
-- DAILY commands -> keep as explicit shims only if still useful
-- DAILY rules -> install only matching language sets
-- DAILY hooks/scripts -> keep only compatible ones
-- LIBRARY surfaces -> keep accessible through search or `skill-library`
-
-If the repo already uses selective installs, update that plan instead of creating another system.
-
-### 5. Create the optional library router
-
-If the project wants a searchable library surface, create:
-
-- `.claude/skills/skill-library/SKILL.md`
-
-That router should contain:
-
-- a short explanation of DAILY vs LIBRARY
-- grouped trigger keywords
-- where the library references live
-
-Do not duplicate every skill body inside the router.
-
-### 6. Verify the result
-
-After the plan is applied, verify:
-
-- every DAILY file exists where expected
-- stale language rules were not left active
-- incompatible hooks were not installed
-- the resulting install actually matches the repo stack
-
-Return a compact report with:
-
-- DAILY count
-- LIBRARY count
-- removed stale surfaces
-- open questions
-
-## Handoffs
-
-If the next step is interactive installation or repair, hand off to:
-
-- `database-onboarding`
-
-If the next step is overlap cleanup or catalog review, hand off to:
-
-- `skill-stocktake`
-
-If the next step is broader context trimming, hand off to:
-
-- `strategic-compact`
-
-## Output Format
-
-Return the result in this order:
+Return the result in this order.
 
 ```text
 STACK
-- language/framework/runtime summary
+- project goal, recurring tasks, and evidence
 
 DAILY
-- always-loaded items with evidence
+- components for recurring use, with evidence
 
 LIBRARY
-- searchable/reference items with evidence
+- reference components and where to find them
 
 INSTALL PLAN
-- what should be installed, removed, or routed
+- keep or add whole packs, with dependencies and relevant bundled resources
 
 VERIFICATION
-- checks run and remaining gaps
+- checks run, local overrides, and outstanding checks
 ```

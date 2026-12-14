@@ -1,6 +1,6 @@
 # Blender
 
-Пакет для создания 3D-моделей в Blender. Навык
+Пакет для моделирования и анимации в Blender. Навык
 [`blender-asset-workflow`](skills/blender-asset-workflow/SKILL.md) помогает
 проверить сетку и UV, подключить текстуру, снять сопоставимые рендеры и
 проверить экспорт, в том числе
@@ -17,6 +17,17 @@
 Он ведёт от силуэта и пропорций к фаскам, стыкам и проверке движения.
 Пакет также устанавливает роль Codex `blender-3d-artist` для задач по созданию
 и доработке 3D-ассетов.
+
+Для проверки состава одного GLB или вариантов внутри ZIP смотри
+[анализ перед импортом](skills/text-to-3d-model/references/glb-intake.md).
+Для слоёв, сменных деталей и глаз используй
+[параметрическое моделирование](skills/text-to-3d-model/references/parametric-character.md).
+
+Для игровых циклов, мимики, контакта с опорой и переноса движения в GLB используй
+[game-animation-3d](skills/game-animation-3d/SKILL.md).
+[Учебная сцена](skills/game-animation-3d/references/blender-study.md) воспроизводится в Blender
+без сторонней модели. Команды запускай из каталога соответствующего навыка в
+`.database/library/blender/skills/` или в исходном пакете.
 
 Для художественной переработки текстур и разбора движений используй навыки
 `model-texture-restyle` и `blender-motion-state-inspection` из пакета

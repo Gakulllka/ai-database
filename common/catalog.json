@@ -180,11 +180,15 @@
     {
       "id": "blender",
       "title": "Blender",
-      "description": "Создание 3D-моделей, проверка статичных моделей и UV, настройка материалов, рендер и игровая передача в Blender.",
+      "description": "Создание и проверка 3D-моделей, материалов и анимации в Blender, подготовка игровых ассетов и экспорт GLB.",
       "topics": [
         {
           "id": "asset-workflow",
           "title": "Работа с моделями и материалами"
+        },
+        {
+          "id": "animation",
+          "title": "Постановка движения и проверка клипов"
         }
       ]
     },
@@ -909,6 +913,12 @@
       "pack": "development",
       "topic": "quality",
       "description": "F# testing patterns with xUnit, FsUnit, Unquote, FsCheck property-based testing, integration tests, and test organization best practices. Use when writing F# tests with xUnit, FsUnit, Unquote, or FsCheck."
+    },
+    {
+      "id": "game-animation-3d",
+      "pack": "blender",
+      "topic": "animation",
+      "description": "Создавай и проверяй 3D-анимацию персонажей и предметов в Blender, игровые циклы, мимику и интерактивные реакции. Используй для рига, ключей формы, контакта, переноса процедурного движения и экспорта клипов в glTF/GLB."
     },
     {
       "id": "game-art-production",
@@ -1872,7 +1882,7 @@
       "id": "text-to-3d-model",
       "pack": "blender",
       "topic": "asset-workflow",
-      "description": "Создавай редактируемую 3D-модель по брифу или 2D-эталону. Используй для согласования ракурсов, блокаута, моделирования кисти, проверки позы и передачи готовой сцены Blender."
+      "description": "Создавай редактируемые 3D-модели по брифу и 2D-эталону, разбирай готовые GLB и ZIP в Blender. Используй для блокаута, параметрических форм, персонажей, UV, подготовки к движению и проверки экспорта."
     },
     {
       "id": "tinystruct-patterns",

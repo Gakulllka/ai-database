@@ -19,6 +19,12 @@ Inspect a 1C web publication or automate an authorized web-client scenario. Use 
 4. Run only the permitted read/non-writing steps for smoke. Use 1c-testing to define business assertions and any separately authorized data-changing scenarios.
 5. Publication, stopping Apache and removing publications are manual-mode guides here: server-administration scripts were not imported. Define exact scope, service exposure, authentication and rollback for such a task.
 
+## Reuse and close the web session
+
+Reuse the same web session for related steps in one scenario when the infobase and user identity stay the same. Follow any instruction to leave the session open. When closing it, attempt the application's normal logout and verify server-side termination of that specific session through an authorized mechanism, if available.
+
+Report browser closure and confirmed server logout separately. If only browser closure was observed, record server logout as unverified. Keep any project-specific session tracking and cleanup in the consumer project.
+
 ## Operation References
 
 Read only the operation being used and its required resources. Helpers are owned

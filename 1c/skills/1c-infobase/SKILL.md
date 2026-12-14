@@ -19,6 +19,12 @@ Select and perform explicitly scoped 1C infobase inspection, export, import or u
 4. Read the selected operation and its supported arguments. Use explicit paths and a local-only registry; do not infer a target from the shared Database location.
 5. Capture sanitized command results, exit status and logs. Report configuration and infobase state separately and stop on failure instead of continuing into the next stage.
 
+## Choose the source for a read-only investigation
+
+- For current business data or current metadata, use an authorized read-only connection to the target infobase, such as a configured MCP connection. Confirm the infobase before relying on its results.
+- For calculation rules and implementation details, inspect a configuration dump that matches the infobase and relevant version. Establish its provenance from the export record, version evidence, or explicit confirmation. State the dump version or date when it limits the conclusion.
+- When a question needs both sources, identify which findings came from live data and which describe the dumped code. Flag claims that still require a matching source or a live check.
+
 ## Operation References
 
 Read only the operation being used and its required resources. Helpers are owned

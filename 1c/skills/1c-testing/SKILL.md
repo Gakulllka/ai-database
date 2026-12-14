@@ -51,6 +51,12 @@ For a smoke-only task, perform the permitted technical steps and identify the
 functional cases that remain untested. Opening a form alone is never a calculation
 test. Without 1C access, report platform/runtime checks as not performed.
 
+### Reproduce the reported entry point
+
+Start with the exact command, built-in form link, or external EPF the user used. Repeat the same action with the relevant inputs and filters. Record which entry point was exercised and any route that was unavailable.
+
+If the built-in processor and external EPF behave differently, hold the example and settings constant. In the actual versions tested, trace the command handlers and compare the affected attribute and column types in metadata against the operations the BSL code performs.
+
 ## Result
 
 Record target/version, source revision, commands or actions, observed exit codes,

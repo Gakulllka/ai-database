@@ -1804,7 +1804,7 @@
       "id": "strategic-compact",
       "pack": "common",
       "topic": "self-learning",
-      "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact."
+      "description": "Choose a phase boundary for context compaction and recover unfinished work afterward in Codex or Claude Code. Use when a long session is under context pressure or resumes after compaction."
     },
     {
       "id": "swift-actor-persistence",

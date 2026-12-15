@@ -9,7 +9,13 @@ metadata:
 
 ## Codex workflow
 
-For Codex, inventory advertised user and project skills plus any pinned shared catalog. Resolve canonical IDs, source files, copies and current routing descriptions. Use Git changes for a quick scan or partition a complete inventory by theme for review.
+For Codex, inventory advertised user and project skills plus any pinned shared catalog. Resolve canonical IDs, source files, copies and current routing descriptions. Partition a full inventory by theme for review.
+
+For a quick scan, compare with the last verified inventory for the same scope. If no comparable baseline exists, establish a full inventory for the requested scope. Record the route, the resolved instruction path, and a content hash for each file. Include referenced resources within the requested audit scope.
+
+Follow Database project routes under `.agents/skills/` to the actual instructions and record the supplying pack revision from `.database/state.json` when the route uses the installed library. Git changes can help find candidates.
+
+Report added, changed, removed, and unverified entries; unavailable sources stay unverified rather than removed. Report "no changes" only when the baseline covers the requested scope and the current comparison verifies that its routes, instructions and in-scope resources are unchanged.
 
 For each candidate, check when it should trigger, which real task proves value, whether its dependencies exist, and what another active skill already covers. Review a small positive and negative routing example before proposing a replacement. Mark proposed keep, improve, combine after confirmation, or remove with a short reason. Trace install metadata, active links and mirrored copies before carrying out an approved cleanup. Do not infer deletion from missing usage data.
 

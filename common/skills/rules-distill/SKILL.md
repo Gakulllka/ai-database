@@ -7,6 +7,42 @@ metadata:
 
 # Rules Distill
 
+## Codex workflow
+
+Use this workflow for Codex. The Bash scanners below target Claude Code directories;
+they do not inventory the skills or instructions loaded by Codex.
+
+1. Establish the authorized project or user scope. Inventory its actual skill roots
+   and applicable instruction files. In a Database project, follow `.agents/skills/`
+   routes to their effective bodies in `.database/library/<pack>/skills/`; retain
+   local overrides and record which source supplies each skill. Use
+   [skill-stocktake](../skill-stocktake/SKILL.md) when a broader inventory is needed.
+   An unreadable or unresolved source is unverified, not evidence that it is absent.
+2. Read the applicable `AGENTS.md`, `AGENTS.override.md` and explicitly referenced
+   rule files. Packaged rule files are comparison material; their presence alone
+   does not establish that Codex loads them. Identify the maintained owner of each
+   proposed rule before choosing a destination.
+3. Cross-read the effective skill bodies and existing instructions. Use the
+   extraction criteria and verdicts below: require two distinct skills, actionable
+   behavior, a concrete violation risk and a gap in the current rules. A route and
+   its library body count as one skill. Keep specialized advice with its skill.
+4. Propose the smallest change to the existing owner, with source paths/sections,
+   applicable scope, draft text and a realistic example. Mark already covered
+   principles as covered even when their wording differs. If the inventory is
+   partial, bound the conclusion to the sources actually read.
+5. Apply only changes authorized by the user; otherwise present the proposals for
+   review. For a managed Database rule, update its canonical source through
+   [database-evolution](../database-evolution/SKILL.md), then verify the installed
+   version separately. Do not edit the installed library as the maintained owner.
+6. Return the report in chat or save it to an authorized project-owned location.
+   Keep scan results out of managed skill and library directories. After an
+   approved change, check the effective instructions and report what changed.
+
+## Claude Code workflow
+
+Use the following workflow when maintaining a Claude Code installation. Confirm
+the actual script paths, Bash, jq and scan roots before invoking its helpers.
+
 Scan installed skills, extract cross-cutting principles that appear in multiple skills, and distill them into rules — appending to existing rule files, revising outdated content, or creating new rule files.
 
 Applies the "deterministic collection + LLM judgment" principle: scripts collect facts exhaustively, then an LLM cross-reads the full context and produces verdicts.

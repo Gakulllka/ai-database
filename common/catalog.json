@@ -1334,7 +1334,7 @@
       "id": "mcp-dependency-review",
       "pack": "common",
       "topic": "safety",
-      "description": "Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers. Use when reviewing .mcp.json, Cursor, VS Code, Claude, Windsurf, or other repo-scoped MCP config."
+      "description": "Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers. Use for project MCP settings in Codex (.codex/config.toml), .mcp.json, or other workspace config."
     },
     {
       "id": "mcp-server-patterns",

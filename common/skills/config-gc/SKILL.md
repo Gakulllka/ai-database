@@ -11,6 +11,8 @@ metadata:
 
 Inventory the selected Codex user or project scope. Use the actual config.toml, instruction files and skill roots. Find the owner, current path and active references before calling an item stale. Search for consumers at the levels that can load the entry and assign one clear reason per proposed change.
 
+For a Database-connected project, inspect `.database/state.json`: match exact `files` paths and recorded hashes to the current files, and identify their supplying packs and revisions. Follow each skill route to its instruction file; the route and library body serve different purposes. A local override can share an ID with a managed library skill, so check what the next setup would install before removing it. Report managed-file removal separately: the current Database installer has no uninstall command, and setup can restore missing managed files. Run `database.mjs check` before and after a cleanup to detect recorded-file drift; it does not establish that local entries are unused or that Codex discovered a role or skill.
+
 Show the proposed cleanup in groups such as duplicates, broken references and optional candidates. Keep a recoverable copy before an authorized cleanup. Remove only the specific approved entries and recheck the effective configuration afterward. Report active discovery separately from configuration syntax. Do not inspect or expose values of credential fields.
 
 ## Claude Code and prior integrations

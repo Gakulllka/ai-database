@@ -17,11 +17,13 @@ Start with the effective workspace and host version. Identify the user and proje
 
 ## Claude Code and prior integrations
 
-Run the standalone checker on demand from the project directory.
+For a project that explicitly uses Claude configuration, run the standalone checker from that project's directory. With the common pack installed:
 
 ```sh
-python3 common/scripts/config-health.py --check
+python3 .database/library/common/scripts/config-health.py --check
 ```
+
+For a project without an installed copy, invoke the quoted absolute path to `common/scripts/config-health.py` in a Database checkout while keeping the target project as the working directory. To audit the Database checkout itself, its relative source path works. Check `CLAUDE_PROJECT_DIR` before running: a non-empty value selects the audited project instead of the working directory.
 
 It audits references to installed hook scripts, rule files and stale guard records. Run it when a hook stops firing, after upgrading a setup, or when more than one settings file may own an entry.
 ## Hook Paths
@@ -172,10 +174,11 @@ one finding, still exit 0 — **provided `CLAUDE_PLUGIN_ROOT` (or
 `CONFIG_HEALTH_PLUGIN_ROOT`) is set in the monitor's own environment.** Without
 it the token is unresolvable and there is no finding either way.
 
-What this monitor reads: the hook-wired settings files — `settings.json` in the
-user dir, in the project dir, and `.claude/settings.local.json` in the project
-dir; plus the plugin's own `common/hooks/README.md` when `CLAUDE_PLUGIN_ROOT` (or
-`CONFIG_HEALTH_PLUGIN_ROOT`) is set — `CLAUDE.md` (in the project dir), and
+What this monitor reads: user settings at `$CLAUDE_CONFIG_DIR/settings.json`
+(default `~/.claude/settings.json`); project `.claude/settings.json` and
+`.claude/settings.local.json`; the plugin's `hooks/hooks.json` when
+`CLAUDE_PLUGIN_ROOT` (or `CONFIG_HEALTH_PLUGIN_ROOT`) is set; project
+`CLAUDE.md` and `.claude/CLAUDE.md`; and
 `$CLAUDE_CONFIG_DIR/session-data/rule-health.jsonl` (default
 `~/.claude/session-data/rule-health.jsonl`). It reads no documentation to find
 references, and it does not count how many places a script is wired.

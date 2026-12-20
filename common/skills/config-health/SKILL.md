@@ -163,9 +163,10 @@ Dead rule reference:
 
 Rule staleness:
 `rule "双池强制触发" has not fired in the last 5 sessions → may be dead` — the
-window is the five most recent complex sessions, not an arbitrary number of
-sessions back. Any positive count inside that window keeps the rule alive, even
-in a short session: a count above zero means the rule did fire.
+checker uses the last five session records in log order. It checks for staleness
+only if the window contains five records and at least one session with five or
+more tool calls. Any positive count in that window counts as a firing, including
+in a short session.
 
 Healthy plugin install:
 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard.py"` with the plugin

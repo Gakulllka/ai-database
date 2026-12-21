@@ -57,6 +57,12 @@ Start with the exact command, built-in form link, or external EPF the user used.
 
 If the built-in processor and external EPF behave differently, hold the example and settings constant. In the actual versions tested, trace the command handlers and compare the affected attribute and column types in metadata against the operations the BSL code performs.
 
+### Compare tabular results across versions
+
+Capture complete tables for the same view and mode with matching parameters and filters and comparable input data. Compare the selected column values and the occurrence count of each identical row. Use a confirmed business key to match changed rows when the key identifies them unambiguously.
+
+Check totals separately. If values and occurrence counts match, report any order change separately. When the scenario specifies a sort order, verify the output against that order.
+
 ## Result
 
 Record target/version, source revision, commands or actions, observed exit codes,

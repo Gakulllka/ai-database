@@ -66,7 +66,17 @@ Re-evaluate only skills that have changed since the last run (5–10 min).
 2. Run: `bash ~/.claude/skills/skill-stocktake/scripts/quick-diff.sh \
          ~/.claude/skills/skill-stocktake/results.json`
    (Project dir is auto-detected from `$PWD/.claude/skills`; pass it explicitly only if needed)
-3. If output is `[]`: report "No changes since last run." and stop
+3. Check stderr and compare cached paths with a fresh complete inventory from
+   `bash ~/.claude/skills/skill-stocktake/scripts/scan.sh`, using the same
+   global/project roots and project argument.
+   `[]` only means no new or mtime-changed live files were reported. If enumeration
+   is incomplete or a previously scanned root cannot be verified, report affected
+   entries as unverified, leave the cache unchanged and stop. If cached paths have
+   disappeared or the scan scope changed, use the Full Stocktake flow to reconcile
+   the cache. Run it from that project's root or pass the same explicit project
+   directory to its scan command, and verify the roots before replacing the cache.
+   An ordinary Quick Scan save only merges entries. Only with a complete
+   matching inventory and `[]`, report "Quick Scan reported no new or mtime-changed live skills." and stop.
 4. Re-evaluate only those changed files using the same Phase 2 criteria
 5. Carry forward unchanged skills from previous results
 6. Output only the diff

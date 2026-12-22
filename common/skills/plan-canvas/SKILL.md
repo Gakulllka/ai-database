@@ -69,6 +69,11 @@ If listening is interrupted, recover explicitly:
   lists only open sessions with queued feedback, without consuming it. An
   ended session can still return a final feedback batch; honor `sessionEnded`
   or the ended status and stop without reopening.
+- If `await` returns `no-server`, run
+  `node <Database>/common/scripts/plan-canvas.js server` as a separate task
+  with the same state directory and port settings. Once it is listening, retry
+  `await` on the same artifact. Starting the server this way restores saved
+  reviews without reopening them or launching a browser.
 - Use `pending` to find other open artifacts with queued feedback.
 - Database's standard Codex hooks do not include `stop:plan-canvas-pending`.
   Keep a supported `await` task active during review; do not assume queued

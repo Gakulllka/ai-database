@@ -1,0 +1,4 @@
+interface:
+  display_name: "Смешные мемы"
+  short_description: "Придумать и сделать мем с неожиданной концовкой"
+  default_prompt: "Используй $make-memes и сделай один смешной мем на свободную тему."

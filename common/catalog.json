@@ -1331,6 +1331,12 @@
       "description": "Apply concrete design-engineering details that make interfaces feel polished. Use when reviewing or improving UI spacing, typography, borders, shadows, motion, hit areas, icons, text wrapping, and interaction states."
     },
     {
+      "id": "make-memes",
+      "pack": "design",
+      "topic": "presentations",
+      "description": "Придумывай и создавай мемы на заданную или свободную тему, усиливай слабые шутки и подбирай смешные подписи к кадрам. Применяй для запросов на мемы, шитпосты, мемные скрины, постиронию и чёрный юмор в формате мема."
+    },
+    {
       "id": "mcp-dependency-review",
       "pack": "common",
       "topic": "safety",

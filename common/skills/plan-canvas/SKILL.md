@@ -44,8 +44,8 @@ Codex — or just run the `node <Database>/common/scripts/plan-canvas.js` comman
 # 1. Open the artifact in the user's browser (returns immediately)
 node <Database>/common/scripts/plan-canvas.js open docs/feature-plan.md
 
-# 2. Block until the human responds. Leave running; re-run if interrupted:
-#    queued feedback is never lost.
+# 2. Block until the human responds. Leave running; re-run if interrupted
+#    to collect feedback still queued.
 node <Database>/common/scripts/plan-canvas.js await docs/feature-plan.md
 ```
 
@@ -63,6 +63,9 @@ works too, but only until the harness time-limits it.
 
 If listening is interrupted, recover explicitly:
 
+- A batch is drained before its response reaches the CLI. If the connection
+  drops during delivery, a retry cannot replay that batch. Ask the user to
+  resend missing feedback; a missing response does not establish approval.
 - Resume `await` for the artifact already under review, using the same path
   and `DATABASE_PLAN_CANVAS_STATE_DIR` when one is set. Do this even if
   `node <Database>/common/scripts/plan-canvas.js pending` reports `clear`: it

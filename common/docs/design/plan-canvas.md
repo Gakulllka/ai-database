@@ -78,8 +78,9 @@ is not added there; the installer still places it for Cursor from the canonical 
 Sessions are keyed by canonical artifact path (`sha256(realpath)[:12]`). The CLI talks to a
 detached server (`server.json` in the state dir records pid/port/version; idle self-shutdown
 after 30 min, `DATABASE_PLAN_CANVAS_IDLE_MS`). Feedback is deliver-and-drain: queued items are
-handed to exactly one `await` call and persisted to disk until then, so nothing is lost if
-the poll is interrupted.
+persisted until an `await` drains them, before its HTTP response is delivered. There is no
+delivery acknowledgement or automatic replay. Retrying collects items still queued; if a
+response is lost after draining, ask the user to resend missing feedback.
 
 - `GET /health` — `{ok, app: "database-plan-canvas", version}` (CLI/server version handshake)
 - `GET /` — session list (Database chrome)

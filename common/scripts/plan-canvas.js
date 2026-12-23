@@ -248,7 +248,7 @@ function awaitRequest(port, key, timeoutMs) {
           try {
             resolve(JSON.parse(data.trim()));
           } catch {
-            reject(new Error('await response was not JSON (server restarted?) - re-run await; feedback is never lost'));
+            reject(new Error('await response was not JSON - re-run await for queued feedback; ask the user to resend any missing feedback'));
           }
         });
       }
@@ -271,7 +271,7 @@ async function cmdAwait(file, args, { stateDir, port }) {
   }
   const timeoutRaw = valueAfter(args, '--timeout-ms');
   const timeoutMs = timeoutRaw === null ? null : Number.parseInt(timeoutRaw, 10) || 0;
-  process.stderr.write('[plan-canvas] waiting for human feedback... leave this running (re-run if interrupted; queued feedback is never lost)\n');
+  process.stderr.write('[plan-canvas] waiting for human feedback... leave this running (re-run if interrupted to collect feedback still queued)\n');
   const result = await awaitRequest(port, sessionKeyFor(canonicalizeArtifactPath(file)), timeoutMs);
   if (result.status === 'feedback') {
     result.next_step = result.sessionEnded

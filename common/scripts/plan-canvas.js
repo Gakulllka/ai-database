@@ -123,6 +123,14 @@ function requestOptions(port, method, requestPath, headers) {
   };
 }
 
+function rejectInterruptedResponse(res, reject, message) {
+  const interrupted = () => reject(new Error(message));
+  res.on('error', interrupted);
+  res.on('close', () => {
+    if (!res.complete) interrupted();
+  });
+}
+
 function request(port, method, requestPath, body = null) {
   return new Promise((resolve, reject) => {
     const payload = body === null ? null : JSON.stringify(body);
@@ -136,6 +144,7 @@ function request(port, method, requestPath, body = null) {
           : {}
       ),
       res => {
+        rejectInterruptedResponse(res, reject, 'plan-canvas response was interrupted');
         let data = '';
         res.on('data', chunk => {
           data += chunk;
@@ -240,6 +249,11 @@ function awaitRequest(port, key, timeoutMs) {
     const req = http.request(
       requestOptions(port, 'GET', `/api/await?${params}`, {}),
       res => {
+        rejectInterruptedResponse(
+          res,
+          reject,
+          'await response was interrupted. Re-run await to collect queued feedback. Ask the user to resend any missing feedback.'
+        );
         let data = '';
         res.on('data', chunk => {
           data += chunk;
@@ -262,7 +276,11 @@ function awaitRequest(port, key, timeoutMs) {
 async function cmdAwait(file, args, { stateDir, port }) {
   if (!file) throw new Error('await requires a file path');
   if (!(await healthCheck(port))) {
-    return { status: 'no-server', hint: 'no canvas server is running; use `open` first', stateDir };
+    return {
+      status: 'no-server',
+      hint: 'Canvas health check failed. If the server stopped, start it with the Plan Canvas `server` command using the same state directory and port. Re-run `await` for the same artifact.',
+      stateDir
+    };
   }
   const reply = valueAfter(args, '--reply');
   if (reply) {

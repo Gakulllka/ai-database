@@ -2,13 +2,18 @@
 
 Local capsule, inspection, fixture replay, and receipt building blocks.
 Candidate execution and promotion are unavailable.
-They live in `scripts/lib/eval-harness/`, ship with a CLI at
-`common/support/scripts/eval-harness.js`, and have an end-to-end example under
-`examples/eval-harness/`. The example runs locally, offline, and inside temporary
+They live in `common/scripts/lib/eval-harness/`, ship with a CLI at
+`common/scripts/eval-harness.js`, and have an end-to-end example under
+`common/examples/eval-harness/`. The example runs locally, offline, and inside temporary
 directories. It does not merge, deploy, publish, or spend.
 
+Run the commands and JavaScript snippets below from the Database checkout root.
+In a connected project, replace the `common/` prefix with
+`.database/library/common/`, including in `./common/` module paths. Capsule,
+fixture and output paths stay relative to the working directory.
+
 ```sh
-node common/support/scripts/eval-harness.js example
+node common/scripts/eval-harness.js example
 ```
 
 ## Why these five
@@ -60,7 +65,7 @@ first entry links to sixty-four zeros; every later entry links to the previous
 `entry_hash`.
 
 ```js
-const { capsule } = require('./scripts/lib/eval-harness');
+const { capsule } = require('./common/scripts/lib/eval-harness');
 const c = capsule.Capsule.create('.database/capsules/run-42', { task_family: 'slugify' });
 c.append('plan', 'inspection.start', { task_id: 't01' });
 c.append('attempt', 'gate.unavailable', { status: 'blocked', reason: 'gate.isolation_required' });
@@ -189,11 +194,11 @@ opt-in layer outside this package.
 Select 1 to 100 existing capsule directories from one task family:
 
 ```sh
-node common/support/scripts/eval-harness.js capsule group .database/capsules/run-41 .database/capsules/run-42
+node common/scripts/eval-harness.js capsule group .database/capsules/run-41 .database/capsules/run-42
 ```
 
 ```js
-const { retrospective } = require('./scripts/lib/eval-harness');
+const { retrospective } = require('./common/scripts/lib/eval-harness');
 const report = retrospective.groupCapsules(['.database/capsules/run-41', '.database/capsules/run-42']);
 ```
 
@@ -294,7 +299,7 @@ verified OS backend. Existing manifest/config fixtures are preserved as data.
 ## Replay-safe tool calls
 
 ```js
-const { replay } = require('./scripts/lib/eval-harness');
+const { replay } = require('./common/scripts/lib/eval-harness');
 const store = new replay.FixtureStore('.database/fixtures');
 const tools = {
   read_inventory: { effect_class: 'SE0', determinism: 'deterministic', impl: liveRead },
@@ -328,10 +333,11 @@ be distinguished automatically from a real empty response.
 ## Offline receipts
 
 ```sh
-node common/support/scripts/eval-harness.js receipt build .database/capsules/run-42 \
-  --artifact skills/my-skill/SKILL.md --out run-42.receipt.json
-node common/support/scripts/eval-harness.js receipt verify run-42.receipt.json exported-bundle/ \
-  --artifact skills/my-skill/SKILL.md
+node common/scripts/eval-harness.js receipt build .database/capsules/run-42 \
+  --artifact common/skills/eval-harness/SKILL.md --out run-42.receipt.json
+node common/scripts/eval-harness.js capsule export .database/capsules/run-42 exported-bundle/
+node common/scripts/eval-harness.js receipt verify run-42.receipt.json exported-bundle/ \
+  --artifact common/skills/eval-harness/SKILL.md
 ```
 
 A receipt names the capsule root, entry count, journal digest, projection
@@ -382,22 +388,18 @@ and does not validate normal prepack or clear a release.
 
 - `common/skills/eval-harness/SKILL.md` describes eval-driven development. These
   frameworks are the mechanical layer under its report format.
-- The `harness-optimizer` agent and `/harness-audit` command must report the gate
-  unavailable until a reviewed OS backend exists. They cannot emit new gate
-  receipts using this implementation.
-- The Rust `ecc2/src/harness_eval.rs` bounded evaluation loop is a separate,
-  earlier experiment. The Node frameworks are the portable surface.
 
-## Tests
+## Bundled check
+
+Run the offline example to check the packaged CLI and local building blocks:
 
 ```sh
-node tests/lib/eval-harness/envelope.test.js
-node tests/lib/eval-harness/capsule.test.js
-node tests/lib/eval-harness/retrospective.test.js
-node tests/lib/eval-harness/gate.test.js
-node tests/lib/eval-harness/security.test.js
-node tests/lib/eval-harness/replay.test.js
-node tests/lib/eval-harness/receipt.test.js
-node tests/lib/eval-harness/cli.test.js
-node examples/eval-harness/run-example.js
+node common/scripts/eval-harness.js example
+# Keep temporary artifacts for inspection:
+node common/examples/eval-harness/run-example.js --keep
 ```
+
+The earlier `tests/lib/eval-harness/` suite is not included in this package.
+The example checks execution refusal, static inspection, fixture replay and
+receipt verification. It is a local smoke check, not that full regression suite
+or evidence of candidate execution, OS containment or promotion.

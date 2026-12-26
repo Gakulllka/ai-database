@@ -11,6 +11,8 @@ Run the commands and JavaScript snippets below from the Database checkout root.
 In a connected project, replace the `common/` prefix with
 `.database/library/common/`, including in `./common/` module paths. Capsule,
 fixture and output paths stay relative to the working directory.
+The JavaScript fragments need the indicated local inputs; the replay fragment
+also expects caller-defined trusted `liveRead` and `livePlace` functions.
 
 ```sh
 node common/scripts/eval-harness.js example
@@ -28,7 +30,7 @@ The other modules expose local utilities, not a trust decision about code.
 
 | Framework | Module | Plan epic | What it gives you today |
 | --- | --- | --- | --- |
-| Envelope | `envelope.js`, `schemas/capsule-envelope.schema.json` | 01 telemetry and capsule contract | `capsule-envelope/v1`, stable identifiers, effect classes SE0 to SE4, default-deny payload allowlist, secret canaries |
+| Envelope | `envelope.js` (inline v1 validation) | 01 telemetry and capsule contract | `capsule-envelope/v1`, stable identifiers, effect classes SE0 to SE4, default-deny payload allowlist, secret canaries |
 | Capsule | `capsule.js` | 02 local execution capsule | Append-only NDJSON journal, five lineages, sha256 predecessor links, `verify` that fails at the exact entry, byte-stable projection, minimal export bundle |
 | Gate | `gate.js`, `gate-child.js` | 03 verification gate | Static source digests and syntactic warnings; all execution entrypoints refuse |
 | Replay | `replay.js`, `effect-fence.js` | 04 replay-safe branching | Declared determinism and effect class per tool, content-addressed fixtures, `tool.fixture_missing` fail-closed replay, retired child preload refuses execution |
@@ -90,8 +92,8 @@ run_id, capsule_id, harness_version and task_family, or verification returns
 identity binding; their projection and receipt bind the metadata values.
 created_at is shape-checked but is not authenticated by journal entries.
 
-Envelope v1 enforces the scalar payload types declared in
-`schemas/capsule-envelope.schema.json`. String fields require strings; number
+Envelope v1 enforces the scalar payload types implemented in
+`common/scripts/lib/eval-harness/envelope.js`. String fields require strings; number
 fields require finite numbers, and integer fields require integers. Only
 `exit_code` accepts null. No extra nonnegative restrictions are imposed on these
 payload numbers. Omitted append payloads still default to an empty object.

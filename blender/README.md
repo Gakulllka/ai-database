@@ -22,6 +22,9 @@
 [`blender-low-poly-character`](skills/blender-low-poly-character/SKILL.md).
 В нём разобраны профиль головы, перенос рисунка на готовую сетку
 и поиск растяжений в движении на примере телохранителя.
+Второй пример показывает, как создать [Барона в том же стиле](skills/blender-low-poly-character/references/baron.md),
+перенести [ходьбу и ожидание с тростью](skills/blender-low-poly-character/references/cane-walk.md)
+и настроить [WASD и сопровождение в Three.js](skills/blender-low-poly-character/references/escort.md).
 
 Для проверки состава одного GLB или вариантов внутри ZIP смотри
 [анализ перед импортом](skills/text-to-3d-model/references/glb-intake.md).

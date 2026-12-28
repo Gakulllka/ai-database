@@ -25,6 +25,14 @@ Select and perform explicitly scoped 1C infobase inspection, export, import or u
 - For calculation rules and implementation details, inspect a configuration dump that matches the infobase and relevant version. Establish its provenance from the export record, version evidence, or explicit confirmation. State the dump version or date when it limits the conclusion.
 - When a question needs both sources, identify which findings came from live data and which describe the dumped code. Flag claims that still require a matching source or a live check.
 
+### Verify a value as of an operation
+
+If a field may have changed, use the implementation to identify the date it uses to select the value. Record this selection date and, when relevant, the actual operation time, such as when a document was posted.
+
+Use the full record key to check the value stored on the document or movement, the register entry effective on the relevant date, and available object versions or registration log entries. Read the relevant code to confirm source priority and fallback conditions. When a change matters to the diagnosis, show the values before and after it and the recorded time, when available.
+
+Report the confirmed value, its date and source. If the historical value cannot be established, say which evidence is available and which record or version is missing.
+
 ## Operation References
 
 Read only the operation being used and its required resources. Helpers are owned

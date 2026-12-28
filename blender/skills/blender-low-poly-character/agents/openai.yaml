@@ -1,0 +1,4 @@
+interface:
+  display_name: "Low-poly персонаж в Blender"
+  short_description: "От силуэта и сетки до проверки деформаций"
+  default_prompt: "Используй $blender-low-poly-character для создания или проверки низкополигонального персонажа по референсу."

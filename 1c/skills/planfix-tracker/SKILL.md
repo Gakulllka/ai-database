@@ -15,6 +15,14 @@ Use the project's configured Planfix connection. Verify the account, task and gr
 3. For 1C work, identify the exact configuration or infobase if needed, the metadata object or workflow, the user role, and the visible expected result. Use [1C development](../1c-development/SKILL.md) for work in the configuration. A Planfix task describes the work. Verify actual 1C behavior in the authorized environment.
 4. Choose tests relevant to the change: business logic, interaction with another configuration, permissions, or the user workflow. Include practical edge cases such as missing data, repeated processing and records created before the change. Report which tests were executed, the target environment, and any blocked checks.
 
+## Draft time entries from work chats
+
+For a draft alone, use the requested chats, dates and tasks. Return the draft in chat without contacting Planfix.
+
+- Group confirmed work by the date it happened, task and type of work. Count the same result once across chats, even if a later discussion mentions it again. Count testing and a subsequent fix separately only when both took place. Omit plans and describe only the part of an interrupted check that ran.
+- Show the date, task, work type, duration and a short first-person comment describing the action and outcome. Respect any requested character limit, including spaces. Flag an uncertain task number or work type for clarification.
+- Use durations from the user or a time record. Leave unknown durations marked as unspecified. Gaps between messages do not establish hours worked. If asked to split a supplied total, label the allocation as estimated and check the sum in minutes for each requested day or for the whole period, as specified.
+
 ## Create or update in Planfix
 
 - Read-only analysis is the default. Write only when the user authorized the specific action. Use the exact task and make the smallest update needed. Leave unrelated fields and notifications alone.

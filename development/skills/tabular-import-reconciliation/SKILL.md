@@ -70,6 +70,15 @@ those selected operations, not every parsed row. Preserve unknown stored fields,
 record IDs and unrelated rows. Replacement/deletion of a collection is a separate,
 explicit mode with clearly defined scope and effects; it is not an import default.
 
+When one spreadsheet row affects multiple destinations, such as two registers,
+show each destination's record key, action and field changes side by side for
+that source row. Give a reason for each skip. Show which source rows contribute
+to a shared record.
+
+If the user excludes a row or edits the preview, rebuild all dependent changes
+from the remaining selection and valid manual edits. Show the revised plan
+before applying it. Preserve exclusions when rereading the file.
+
 Keep preview free of persistent writes and side effects. Cancelling it leaves the
 destination unchanged. Retain enough source identity to explain the applied plan
 without putting private imported contents into shared skills or diagnostic logs.
@@ -103,6 +112,8 @@ local application from remote acknowledgement or durable persistence.
 - Missing headers and ambiguous locale values cannot silently produce valid rows.
 - Duplicate identities across files require a defined resolution.
 - Existing updates retain IDs; unselected fields and unrelated rows survive.
+- Excluding a source row removes its effects from both registers. A shared
+  total still includes the remaining rows and their approved edits.
 - Missing columns do not erase values; selected explicit clears do clear them.
 - Soft-deleted matches follow the declared policy, including denied restoration.
 - Edits or permission changes after preview are rechecked during application.
